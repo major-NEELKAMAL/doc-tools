@@ -52,7 +52,7 @@ interface Faq {
       <ol>
         <li><strong>Pick a file</strong> — a JPG, PNG, WEBP image, a PDF, or plain text.</li>
         <li><strong>Edit it</strong> — crop, rotate, resize, watermark, combine or compare, with a live preview.</li>
-        <li><strong>Download</strong> — save the finished file to your phone or computer. A copy of the file you opened is kept for 30 days (<a href="/privacy.html">privacy policy</a>).</li>
+        <li><strong>Download</strong> — save the finished file to your phone or computer. A copy of the file you opened is kept for 1 year (<a href="/privacy.html">privacy policy</a>).</li>
       </ol>
     </section>
 
@@ -124,7 +124,7 @@ export class LandingComponent {
   readonly faqs: Faq[] = [
     {
       q: 'Are my files stored?',
-      a: 'Yes. A copy of each file you open is uploaded and kept in encrypted storage on our servers for 30 days, then deleted automatically. Image and text editing happens in your browser; Video crop and merge run on our servers, and their results are deleted within 2 hours. See the privacy policy for details.',
+      a: 'Yes. A copy of each file you open is uploaded and kept in encrypted storage on our servers for 1 year, then deleted automatically. Image and text editing happens in your browser; Video crop and merge run on our servers, and their results are deleted within 2 hours. See the privacy policy for details.',
     },
     {
       q: 'How do I reduce a photo to 20 KB, 50 KB or 100 KB?',
