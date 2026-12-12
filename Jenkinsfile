@@ -1,14 +1,14 @@
 // Document tools (crop / resize / watermark, combine images, images to PDF,
-// text compare) -> TEST server (Oracle Cloud VM, arm64), served at
-// https://cropresizecompare.risegap.com.
-// Same pipeline as risegap-admin.
+// text compare). Live site: https://www.image-picture.com on Cloudflare Workers
+// (wrangler.jsonc), so this Jenkins job is disabled. It is kept to move the site
+// back onto the test server if ever needed. Same pipeline as risegap-admin.
 //
 // Jenkins only ships the source: the image (incl. the Angular build in the
 // Dockerfile's node stage) is built ON the test VM, which is arm64 too and
 // has plenty of RAM - the Jenkins box (1.8 GB, no swap) got OOM-killed
 // running `ng build` itself. Then `docker run`, published on 127.0.0.1:8082
-// only. The VM's host nginx terminates HTTPS on 443 and routes
-// cropresizecompare.risegap.com there (risegap-api repo: deploy/nginx-risegap.conf).
+// only. The host nginx would then terminate HTTPS on 443 for www.image-picture.com
+// and proxy to it; point the Cloudflare DNS record at the server instead of the Worker.
 //
 // Jenkins credentials: test-server-ssh-key (SSH, user ubuntu) and
 // test-server-ip (Secret text: the VM's IP). The repo is public and Cloudflare
@@ -30,7 +30,7 @@ pipeline {
     SRC_TAR = "doc-watermark-src.tar.gz"
     BUILD_DIR = "/home/ubuntu/build/doc-watermark"
     PORT = "8082"
-    PUBLIC_URL = "https://cropresizecompare.risegap.com"
+    PUBLIC_URL = "https://www.image-picture.com"
   }
 
   stages {
@@ -87,22 +87,15 @@ EOF
         stage('Health Check') {
           steps {
             script {
-              sshagent(credentials: ["${env.SSH_CRED_ID}"]) {
-                retry(5) {
-                  sleep 5
-                  def status = sh(script: "ssh -o StrictHostKeyChecking=no -o ConnectTimeout=10 ${SSH_USER}@${REMOTE_IP} \"curl -s --max-time 10 -o /dev/null -w '%{http_code}' http://127.0.0.1:${PORT}/healthz\" || echo failed", returnStdout: true).trim()
-                  if (status != '200') {
-                    error "Document tools not healthy on the VM (HTTP ${status}). Check: docker logs ${APP_NAME}"
-                  }
-                }
-              }
-              // From outside, straight to the VM's 443 (Cloudflare challenges
-              // this AWS IP; -k: Origin CA cert): covers the host nginx
-              // server block of each host.
-              for (host in ['cropresizecompare.risegap.com']) {
-                def status = sh(script: "curl -sk --max-time 10 --resolve ${host}:443:${REMOTE_IP} -o /dev/null -w '%{http_code}' https://${host}/healthz || echo failed", returnStdout: true).trim()
+              // Health check goes through the public domain (Cloudflare), like real clients: no IP, --resolve or ssh.
+              // www.image-picture.com is on Cloudflare Workers now (this job is disabled); if it moves back to a
+              // server, nginx answers /healthz itself, so the same check covers both.
+              def HEALTH_URL = "${env.PUBLIC_URL}/healthz"
+              retry(10) {
+                sleep 5
+                def status = sh(script: "curl -s --max-time 10 -o /dev/null -w '%{http_code}' ${HEALTH_URL} || echo failed", returnStdout: true).trim()
                 if (status != '200') {
-                  unstable "https://${host} not served by ${REMOTE_IP}:443 (HTTP ${status}) - check the host nginx ${host} server block"
+                  error "${HEALTH_URL} not healthy yet (HTTP ${status}). Check: docker logs ${APP_NAME}"
                 }
               }
             }
