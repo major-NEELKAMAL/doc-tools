@@ -44,6 +44,10 @@ type Section = 'cipher' | 'keys' | 'hash' | 'jwt' | 'json' | 'encode' | 'generat
     .sections {
       flex-wrap: wrap;
     }
+    .sections button {
+      flex: 1 1 auto;
+      white-space: nowrap;
+    }
     .private {
       margin: 0;
       font-size: 0.85rem;

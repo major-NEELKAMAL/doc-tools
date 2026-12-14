@@ -816,3 +816,167 @@ footer {
   border-radius: 12px;
   background: rgb(255 255 255 / 60%);
 }
+
+/* ---------- Clickable things look clickable ----------
+   Every clickable element is a button or a chip, with a hover effect:
+   - .secondary  → outlined button that turns violet and lifts on hover
+   - .link       → small violet chip (Remove all, Change, Copy, Swap…)
+   - .icon       → square icon button
+   - plain links in text, the header note and the footer → chips */
+
+.secondary,
+.icon,
+.link,
+.primary,
+.download,
+.card,
+.tabs a,
+.tabs button {
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s,
+    filter 0.15s;
+}
+
+/* Outlined buttons (also the "Open file" / "Upload file" labels) */
+.secondary {
+  border-color: #d8d2ef;
+  border-radius: 8px;
+  color: #374151;
+  font-weight: 600;
+}
+
+.secondary:not(:disabled):hover {
+  border-color: var(--brand-2);
+  background: #f5f3ff;
+  color: var(--brand-2);
+  box-shadow: 0 3px 10px rgb(124 58 237 / 15%);
+  transform: translateY(-1px);
+}
+
+.secondary:not(:disabled):active,
+.primary:not(:disabled):active,
+.link:not(:disabled):active,
+.icon:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+}
+
+.primary:not(:disabled):hover,
+.download:not(.disabled):hover {
+  transform: translateY(-1px);
+}
+
+/* Text links become chips */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border: 1px solid #ddd6fe;
+  border-radius: 999px;
+  background: #f5f3ff;
+  color: var(--brand-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.link:not(:disabled):hover {
+  border-color: var(--brand-2);
+  background: var(--brand-2);
+  color: #fff;
+  box-shadow: 0 3px 10px rgb(124 58 237 / 25%);
+}
+
+/* Square icon buttons (↑ ↓ ✕ ⬇ in file lists) */
+button.icon,
+a.icon {
+  border-color: #d8d2ef;
+  border-radius: 8px;
+}
+
+button.icon:not(:disabled):hover,
+a.icon:not(.disabled):hover {
+  border-color: var(--brand-2);
+  background: var(--brand-2);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Plain links in sentences, the storage note and the footer */
+.storage-note a,
+footer a,
+.steps a,
+.tool-head a {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid #ddd6fe;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.storage-note a:hover,
+footer a:hover,
+.steps a:hover,
+.tool-head a:hover {
+  border-color: var(--brand-2);
+  background: var(--brand-2);
+  color: #fff;
+}
+
+/* Tab hover inside light tab rows (the dev tool sections, combine "Save as" …) */
+.tabs button:not(.active):hover,
+.tabs a:not(.active):hover {
+  background: rgb(124 58 237 / 10%);
+  color: var(--brand-2);
+}
+
+/* Rows you can click or drag in file lists */
+ol.items > li:hover {
+  border-color: #c4b5fd;
+  background: #faf8ff;
+}
+
+/* FAQ questions */
+.faq summary {
+  padding: 4px 0;
+  border-radius: 6px;
+  transition: color 0.15s;
+}
+
+.faq details:hover {
+  border-color: #c4b5fd;
+}
+
+.faq summary:hover {
+  color: var(--brand-2);
+}
+
+/* Form controls that are clicked */
+select,
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'],
+input[type='color'],
+.check {
+  cursor: pointer;
+  accent-color: var(--brand-2);
+}
+
+button:disabled,
+.download.disabled {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Side padding so short tab rows (e.g. Text | File) are not cramped. */
+.tabs button {
+  padding-left: 14px;
+  padding-right: 14px;
+}
