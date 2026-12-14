@@ -1,26 +1,30 @@
-<app-landing (open)="openTool($event)" />
-
-<header id="tools">
-  <h2 class="tools-title">Tools</h2>
-  <nav class="tabs tools">
-    <button type="button" [class.active]="tool() === 'crop'" (click)="selectTool('crop')">Crop</button>
-    <button type="button" [class.active]="tool() === 'resize'" (click)="selectTool('resize')">Resize</button>
-    <button type="button" [class.active]="tool() === 'watermark'" (click)="selectTool('watermark')">Watermark</button>
-    <button type="button" [class.active]="tool() === 'convert'" (click)="selectTool('convert')">Convert image</button>
-    <button type="button" [class.active]="tool() === 'combine'" (click)="selectTool('combine')">Combine images</button>
-    <button type="button" [class.active]="tool() === 'pdf'" (click)="selectTool('pdf')">Images to PDF</button>
-    <button type="button" [class.active]="tool() === 'text'" (click)="selectTool('text')">Text compare</button>
-    <button type="button" [class.active]="tool() === 'dev'" (click)="selectTool('dev')">Encrypt · Hash · JWT · JSON</button>
-    <button type="button" [class.active]="tool() === 'video-crop'" (click)="selectTool('video-crop')">Video crop</button>
-    <button type="button" [class.active]="tool() === 'video-merge'" (click)="selectTool('video-merge')">Video merge</button>
+<!-- Site header on every page: Home plus a tab for each tool, each with its own URL. -->
+<header class="site-header">
+  <nav class="tabs tools" aria-label="Tools">
+    <a href="/" class="home-tab" [class.active]="isHome()" (click)="navClick($event, 'home')">🏠 Home</a>
+    @for (p of toolPages; track p.id) {
+      <a [href]="p.path" [class.active]="!isHome() && tool() === p.id" (click)="navClick($event, p.id)">{{ p.tab }}</a>
+    }
   </nav>
-  <p class="storage-note">
-    A copy of each file you open is uploaded and kept in encrypted storage for 1 year.
-    <a href="/privacy.html">Privacy policy</a>
-  </p>
 </header>
 
-<!-- Every tool stays mounted, so switching tools keeps each one's files and settings. -->
+@if (isHome()) {
+  <app-landing (open)="navigate($event)" />
+}
+
+<!-- Tool pages. Every tool stays mounted (only hidden), so switching tools keeps each one's files and settings. -->
+<div class="tool-area" [hidden]="isHome()">
+<header class="tool-head">
+  <h1 class="tool-title">{{ current().heading }}</h1>
+  <!-- The Encrypt · Hash · JWT · JSON tools upload nothing, so they show their own note instead. -->
+  @if (page() !== 'dev') {
+    <p class="storage-note">
+      A copy of each file you open is uploaded and kept in encrypted storage for 1 year.
+      <a href="/privacy.html">Privacy policy</a>
+    </p>
+  }
+</header>
+
 <main class="wide" [hidden]="tool() !== 'text'">
   <app-text-compare />
 </main>
@@ -39,7 +43,7 @@
   <app-image-combine [mode]="combineMode()" (send)="openFromCombine($event)" />
 </main>
 <main [hidden]="tool() !== 'video-crop'">
-  <app-video-trim (cropped)="croppedVideo.set($event)" (merge)="openTool('video-merge')" />
+  <app-video-trim (cropped)="croppedVideo.set($event)" (merge)="navigate('video-merge')" />
 </main>
 <main [hidden]="tool() !== 'video-merge'">
   <app-video-merge [seed]="croppedVideo()" />
@@ -287,6 +291,7 @@
     }
   </section>
 </main>
+</div>
 
 <footer>
   <p>Check that the name, number and photo are still readable before you submit.</p>

@@ -1,6 +1,8 @@
 import { Component, OnDestroy, WritableSignal, computed, inject, signal, viewChild } from '@angular/core';
+import { DOCUMENT, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, Title } from '@angular/platform-browser';
+import { ORIGIN, PAGES, PageId, isPlainClick, pageForPath, pageInfo } from './pages';
 import { CombineMode, ImageCombineComponent, SendTo } from './image-combine.component';
 import { storeCopies } from './doc-upload';
 import { DevToolsComponent } from './dev/dev-tools.component';
@@ -39,6 +41,9 @@ const FORWARD_TARGETS: { id: ImageTool | CombineMode; label: string }[] = [
 export class AppComponent implements OnDestroy {
   private readonly watermarker = inject(WatermarkService);
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly location = inject(Location);
+  private readonly titleService = inject(Title);
+  private readonly document = inject(DOCUMENT);
   readonly cropper = viewChild(ImageCropperComponent);
   readonly combiner = viewChild(ImageCombineComponent);
 
@@ -63,6 +68,11 @@ export class AppComponent implements OnDestroy {
 
   // State
   readonly tool = signal<Tool>('crop');
+  /** The page the URL shows: the home page or one tool. */
+  readonly page = signal<PageId>('home');
+  readonly isHome = computed(() => this.page() === 'home');
+  readonly current = computed(() => pageInfo(this.page()));
+  readonly toolPages = PAGES.filter((p) => p.id !== 'home');
   readonly combineMode = signal<CombineMode>('combine');
   readonly isImageTool = computed(() => ['crop', 'resize', 'watermark'].includes(this.tool()));
   readonly forwardTargets = computed(() => FORWARD_TARGETS.filter((t) => t.id !== this.tool()));
@@ -109,24 +119,31 @@ export class AppComponent implements OnDestroy {
     this.dragging.set(true);
   }
 
-  selectTool(tool: Tool): void {
-    this.tool.set(tool);
-    if (tool === 'combine' || tool === 'pdf') this.combineMode.set(tool);
-    this.error.set('');
-    this.refresh();
+  constructor() {
+    this.showUrl(this.location.path(), true);
+    // Browser back / forward.
+    this.location.onUrlChange((url) => this.showUrl(url, false));
   }
 
-  /** A landing card was clicked: switch to its tool and scroll to it. */
-  openTool(tool: Tool): void {
-    this.selectTool(tool);
-    document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth' });
+  /** A link to a page was clicked: open it here unless it was a new-tab click. */
+  navClick(event: MouseEvent, target: PageId): void {
+    if (!isPlainClick(event)) return;
+    event.preventDefault();
+    this.navigate(target);
+  }
+
+  /** Shows a page in place, gives it its own URL and starts at the top. */
+  navigate(target: PageId): void {
+    const path = pageInfo(target).path;
+    if (pageForPath(this.location.path())?.id !== target) this.location.go(path);
+    this.show(target);
+    window.scrollTo({ top: 0 });
   }
 
   /** A combined image / PDF was sent to crop, resize or watermark. */
   openFromCombine(send: SendTo): void {
-    this.tool.set(send.tool);
+    this.navigate(send.tool);
     this.setFile(send.file);
-    this.scrollToTools();
   }
 
   clear(): void {
@@ -166,15 +183,14 @@ export class AppComponent implements OnDestroy {
     const file = blob instanceof File ? blob : new File([blob], name, { type: blob.type });
     if (target === 'combine' || target === 'pdf') {
       this.combiner()?.add([file]);
-      this.selectTool(target);
+      this.navigate(target);
     } else if (from === 'crop') {
       // Crop/rotate already edits the shared image — just switch (keeps "undo all").
-      this.selectTool(target);
+      this.navigate(target);
     } else {
-      this.tool.set(target);
+      this.navigate(target);
       this.setFile(file);
     }
-    this.scrollToTools();
   }
 
   async applyCrop(): Promise<void> {
@@ -238,8 +254,26 @@ export class AppComponent implements OnDestroy {
     this.resizeDebounce = setTimeout(() => this.renderResize(), 300);
   }
 
-  private scrollToTools(): void {
-    document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth' });
+  /** Shows the page for a URL; an unknown URL shows the home page. */
+  private showUrl(url: string, first: boolean): void {
+    const page = pageForPath(url);
+    if (!page && first) this.location.replaceState('/');
+    this.show(page?.id ?? 'home');
+  }
+
+  private show(target: PageId): void {
+    this.page.set(target);
+    if (target !== 'home') {
+      this.tool.set(target);
+      if (target === 'combine' || target === 'pdf') this.combineMode.set(target);
+      this.error.set('');
+      this.refresh();
+    }
+    const info = pageInfo(target);
+    this.titleService.setTitle(info.title);
+    this.document.querySelector('link[rel="canonical"]')?.setAttribute('href', ORIGIN + info.path);
+    this.document.querySelector('meta[property="og:url"]')?.setAttribute('content', ORIGIN + info.path);
+    this.document.querySelector('meta[property="og:title"]')?.setAttribute('content', info.title);
   }
 
   /** Renders the current tool's result if it is not there yet. */

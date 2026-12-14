@@ -314,7 +314,12 @@ main.wide {
   padding: 12px 22px;
 }
 
+.hero-actions a {
+  text-decoration: none;
+}
+
 .hero-actions .secondary {
+  color: inherit;
   padding: 12px 22px;
   font-size: 1rem;
   font-weight: 600;
@@ -359,7 +364,6 @@ main.wide {
 
 .card p {
   margin: 0;
-  flex: 1;
   color: #5b6470;
   font-size: 0.9rem;
   line-height: 1.45;
@@ -409,8 +413,49 @@ main.wide {
   line-height: 1.5;
 }
 
-#tools {
-  scroll-margin-top: 16px;
+/* Site header with Home and the tool tabs, on every page; stays at the top while scrolling. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: -24px -20px 0;
+  padding: 10px 20px;
+  background: rgb(238 241 244 / 92%);
+  backdrop-filter: blur(6px);
+}
+
+.site-header .tabs {
+  flex-wrap: wrap;
+  background: #fff;
+  border: 1px solid #e3e6ea;
+}
+
+.site-header .tabs {
+  justify-content: center;
+}
+
+.site-header .tabs a {
+  flex: 0 1 auto;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.tool-head .storage-note {
+  text-align: left;
+}
+
+/* The tool pages; their children are laid out as if this wrapper were not there. */
+.tool-area {
+  display: contents;
+}
+
+.tool-area[hidden] {
+  display: none;
+}
+
+.tool-title {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
 }
 
 footer {
@@ -439,8 +484,11 @@ footer a,
   border-radius: 10px;
 }
 
-.tabs button {
+.tabs button,
+.tabs a {
   flex: 1;
+  text-align: center;
+  text-decoration: none;
   padding: 8px 0;
   border: 0;
   border-radius: 7px;
@@ -451,7 +499,8 @@ footer a,
   cursor: pointer;
 }
 
-.tabs button.active {
+.tabs button.active,
+.tabs a.active {
   background: #fff;
   color: #2563eb;
   box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
@@ -462,17 +511,6 @@ button:disabled {
   cursor: not-allowed;
 }
 
-.tools {
-  max-width: 1040px;
-  margin-top: 14px;
-  flex-wrap: wrap;
-}
-
-.tools button {
-  flex: 1 0 auto;
-  padding: 8px 12px;
-  white-space: nowrap;
-}
 
 /* "Use this image in …" — sends the image / result on to another tool. */
 .forward {
@@ -528,7 +566,67 @@ button:disabled {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .tools button {
+  .tools button,
+  .tools a {
     white-space: normal;
   }
+  /* On phones the header scrolls away with the page instead of covering it. */
+  .site-header {
+    position: static;
+    margin: -16px -16px 0;
+    padding: 8px 16px;
+  }
+  .site-header .tabs a {
+    white-space: normal;
+  }
+}
+
+/* Home page: what the site is for, then the tool cards. */
+.about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.about div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e3e6ea;
+  font-size: 0.9rem;
+  color: #4b5563;
+  line-height: 1.45;
+}
+
+.about strong {
+  color: #1f2937;
+}
+
+.cards-title {
+  margin: 8px 0 -4px;
+  font-size: 1.3rem;
+}
+
+a.card {
+  text-decoration: none;
+}
+
+.card .points {
+  flex: 1;
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: #374151;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.card p.for {
+  font-size: 0.82rem;
+}
+
+.card p.for strong {
+  color: #374151;
 }
