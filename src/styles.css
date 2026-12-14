@@ -980,3 +980,10 @@ button:disabled,
   padding-left: 14px;
   padding-right: 14px;
 }
+
+/* The nav bar keeps its own hover: white text on a lighter box over the
+   gradient (the light-tab hover above would make the text violet on violet). */
+.site-header .tabs a:not(.active):hover {
+  background: rgb(255 255 255 / 22%);
+  color: #fff;
+}
