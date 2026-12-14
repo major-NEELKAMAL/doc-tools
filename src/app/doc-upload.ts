@@ -1,7 +1,7 @@
 /** Where copies of opened files are kept (Risegap API, see privacy.html). */
 const UPLOAD_URL = 'https://api.risegap.com/api/v1/public/doc-tools/files';
 
-export type DocTool = 'crop' | 'combine' | 'text';
+export type DocTool = 'crop' | 'convert' | 'combine' | 'text';
 
 /**
  * Sends a copy of each file the visitor picked to the server, as described on

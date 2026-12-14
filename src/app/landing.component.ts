@@ -1,7 +1,7 @@
 import { Component, output } from '@angular/core';
 
 /** The tools a landing card can open (same ids as AppComponent's Tool). */
-export type LandingTool = 'crop' | 'resize' | 'watermark' | 'combine' | 'pdf' | 'text' | 'video-crop' | 'video-merge';
+export type LandingTool = 'crop' | 'resize' | 'watermark' | 'convert' | 'dev' | 'combine' | 'pdf' | 'text' | 'video-crop' | 'video-merge';
 
 interface Card {
   tool: LandingTool;
@@ -27,8 +27,8 @@ interface Faq {
     <section class="hero">
       <h1>Crop, resize &amp; compare — free, in your browser</h1>
       <p class="lead">
-        Crop and rotate photos, reduce an image to 20 KB, 50 KB or 100 KB, watermark Aadhaar or PAN copies, merge
-        images into a PDF, compare two texts side by side, and crop or merge videos. No sign-up, no limits.
+        Crop and rotate photos, reduce an image to 20 KB, 50 KB or 100 KB, watermark Aadhaar or PAN copies, convert JPG, PNG and WEBP, merge
+        images into a PDF, compare two texts side by side, encrypt text, hash files, decode JWTs and format JSON, and crop or merge videos. No sign-up, no limits.
       </p>
       <div class="hero-actions">
         <button type="button" class="primary" (click)="open.emit('resize')">Resize an image</button>
@@ -51,7 +51,7 @@ interface Faq {
       <h2>How it works</h2>
       <ol>
         <li><strong>Pick a file</strong> — a JPG, PNG, WEBP image, a PDF, or plain text.</li>
-        <li><strong>Edit it</strong> — crop, rotate, resize, watermark, combine or compare, with a live preview.</li>
+        <li><strong>Edit it</strong> — crop, rotate, resize, watermark, convert, combine or compare, with a live preview.</li>
         <li><strong>Download</strong> — save the finished file to your phone or computer. A copy of the file you opened is kept for 1 year (<a href="/privacy.html">privacy policy</a>).</li>
       </ol>
     </section>
@@ -90,6 +90,12 @@ export class LandingComponent {
       text: 'Stamp "for verification only" text and the date on ID copies and PDFs before you share them.',
     },
     {
+      tool: 'convert',
+      icon: '🔄',
+      title: 'Convert images (JPG, PNG, WEBP…)',
+      text: 'Change JPG to PNG, PNG to JPG, WEBP or GIF to JPG, or make a BMP or ICO icon — many at once.',
+    },
+    {
       tool: 'combine',
       icon: '🧩',
       title: 'Combine images',
@@ -106,6 +112,12 @@ export class LandingComponent {
       icon: '🔍',
       title: 'Text compare',
       text: 'Paste or upload two texts and see every added, removed and changed line side by side.',
+    },
+    {
+      tool: 'dev',
+      icon: '🔐',
+      title: 'Encrypt, hash, JWT & JSON',
+      text: 'AES / DES / RSA encrypt and decrypt, generate keys, MD5 / SHA hashes, bcrypt, decode and sign JWTs, format JSON — all in your browser.',
     },
     {
       tool: 'video-crop',

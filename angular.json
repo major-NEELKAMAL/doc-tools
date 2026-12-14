@@ -57,7 +57,8 @@
             ],
             "scripts": [],
             "allowedCommonJsDependencies": [
-              "pako"
+              "pako",
+              "crypto-js"
             ]
           },
           "configurations": {

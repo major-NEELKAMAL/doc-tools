@@ -6,9 +6,11 @@
     <button type="button" [class.active]="tool() === 'crop'" (click)="selectTool('crop')">Crop</button>
     <button type="button" [class.active]="tool() === 'resize'" (click)="selectTool('resize')">Resize</button>
     <button type="button" [class.active]="tool() === 'watermark'" (click)="selectTool('watermark')">Watermark</button>
+    <button type="button" [class.active]="tool() === 'convert'" (click)="selectTool('convert')">Convert image</button>
     <button type="button" [class.active]="tool() === 'combine'" (click)="selectTool('combine')">Combine images</button>
     <button type="button" [class.active]="tool() === 'pdf'" (click)="selectTool('pdf')">Images to PDF</button>
     <button type="button" [class.active]="tool() === 'text'" (click)="selectTool('text')">Text compare</button>
+    <button type="button" [class.active]="tool() === 'dev'" (click)="selectTool('dev')">Encrypt · Hash · JWT · JSON</button>
     <button type="button" [class.active]="tool() === 'video-crop'" (click)="selectTool('video-crop')">Video crop</button>
     <button type="button" [class.active]="tool() === 'video-merge'" (click)="selectTool('video-merge')">Video merge</button>
   </nav>
@@ -21,6 +23,17 @@
 <!-- Every tool stays mounted, so switching tools keeps each one's files and settings. -->
 <main class="wide" [hidden]="tool() !== 'text'">
   <app-text-compare />
+</main>
+<!-- Loaded the first time it is opened, so the crypto code stays out of the main bundle. -->
+<main class="wide" [hidden]="tool() !== 'dev'">
+  @defer (when tool() === 'dev') {
+    <app-dev-tools />
+  } @loading {
+    <p class="empty">Loading…</p>
+  }
+</main>
+<main [hidden]="tool() !== 'convert'">
+  <app-image-convert />
 </main>
 <main [hidden]="tool() !== 'combine' && tool() !== 'pdf'">
   <app-image-combine [mode]="combineMode()" (send)="openFromCombine($event)" />

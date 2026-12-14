@@ -3,6 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { CombineMode, ImageCombineComponent, SendTo } from './image-combine.component';
 import { storeCopies } from './doc-upload';
+import { DevToolsComponent } from './dev/dev-tools.component';
+import { ImageConvertComponent } from './image-convert.component';
 import { ImageCropperComponent } from './image-cropper.component';
 import { baseName, downloadType, exportImage, isPdf, rotateFile } from './image-edit';
 import { Preview, replacePreview } from './preview';
@@ -17,7 +19,7 @@ import { WatermarkOptions, WatermarkService } from './watermark.service';
 const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 
 export type ImageTool = 'crop' | 'resize' | 'watermark';
-export type Tool = ImageTool | CombineMode | 'text' | 'video-crop' | 'video-merge';
+export type Tool = ImageTool | CombineMode | 'convert' | 'dev' | 'text' | 'video-crop' | 'video-merge';
 
 /** Where the current image / result can be sent next. */
 const FORWARD_TARGETS: { id: ImageTool | CombineMode; label: string }[] = [
@@ -31,7 +33,7 @@ const FORWARD_TARGETS: { id: ImageTool | CombineMode; label: string }[] = [
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [FormsModule, ImageCombineComponent, ImageCropperComponent, LandingComponent, TextCompareComponent, VideoMergeComponent, VideoTrimComponent],
+  imports: [DevToolsComponent, FormsModule, ImageCombineComponent, ImageConvertComponent, ImageCropperComponent, LandingComponent, TextCompareComponent, VideoMergeComponent, VideoTrimComponent],
   templateUrl: './app.component.html',
 })
 export class AppComponent implements OnDestroy {
