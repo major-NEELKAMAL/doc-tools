@@ -44,11 +44,11 @@ interface KeyDetails {
   template: `
     <div class="grid2">
       <section class="panel">
-        <h3>Secret key / IV generator</h3>
+        <h3>🎲 Secret key / IV generator</h3>
         <p class="note">Cryptographically random bytes from your browser (<code>crypto.getRandomValues</code>).</p>
         <div class="row">
           <label class="field grow">
-            <span>Type</span>
+            <span>🗂️ Type</span>
             <select [(ngModel)]="secretType" (ngModelChange)="genSecret()">
               @for (t of secretTypes; track t.id) {
                 <option [value]="t.id">{{ t.label }}</option>
@@ -57,12 +57,12 @@ interface KeyDetails {
           </label>
           @if (secretType === 'custom') {
             <label class="field">
-              <span>Bytes</span>
+              <span>🔢 Bytes</span>
               <input type="number" min="1" max="1024" [(ngModel)]="customBytes" (ngModelChange)="genSecret()" />
             </label>
           }
           <label class="field">
-            <span>Format</span>
+            <span>🔤 Format</span>
             <select [(ngModel)]="secretFormat" (ngModelChange)="showSecret()">
               <option value="hex">Hex</option>
               <option value="base64">Base64</option>
@@ -72,32 +72,32 @@ interface KeyDetails {
         </div>
         <textarea readonly [value]="secretText()"></textarea>
         <div class="bar">
-          <button type="button" class="primary" (click)="genSecret()">Generate</button>
-          <button type="button" class="secondary" (click)="copy(secretText())">Copy</button>
+          <button type="button" class="primary" (click)="genSecret()">🎲 Generate</button>
+          <button type="button" class="secondary" (click)="copy(secretText())">📋 Copy</button>
           <span class="note">{{ secret().length }} bytes = {{ secret().length * 8 }} bits</span>
         </div>
       </section>
 
       <section class="panel">
-        <h3>Derive a key from a password (PBKDF2)</h3>
+        <h3>🧪 Derive a key from a password (PBKDF2)</h3>
         <label class="field">
-          <span>Password</span>
+          <span>🔒 Password</span>
           <input type="text" [(ngModel)]="kdfPassword" autocomplete="off" spellcheck="false" />
         </label>
         <label class="field">
-          <span>Salt (hex)</span>
+          <span>🧂 Salt (hex)</span>
           <div class="bar">
             <input class="mono grow" type="text" [(ngModel)]="kdfSalt" spellcheck="false" />
-            <button type="button" class="secondary" (click)="kdfSalt = hex(randomBytes(16))">Random</button>
+            <button type="button" class="secondary" (click)="kdfSalt = hex(randomBytes(16))">🎲 Random</button>
           </div>
         </label>
         <div class="row">
           <label class="field grow">
-            <span>Iterations</span>
+            <span>🔁 Iterations</span>
             <input type="number" min="1" [(ngModel)]="kdfIterations" />
           </label>
           <label class="field">
-            <span>Hash</span>
+            <span>#️⃣ Hash</span>
             <select [(ngModel)]="kdfHash">
               <option value="SHA-256">SHA-256</option>
               <option value="SHA-512">SHA-512</option>
@@ -105,14 +105,14 @@ interface KeyDetails {
             </select>
           </label>
           <label class="field">
-            <span>Key bytes</span>
+            <span>📏 Key bytes</span>
             <input type="number" min="1" max="512" [(ngModel)]="kdfLength" />
           </label>
         </div>
         <div class="bar">
-          <button type="button" class="primary" (click)="derive()">Derive key</button>
+          <button type="button" class="primary" (click)="derive()">⚙️ Derive key</button>
           @if (kdfOut()) {
-            <button type="button" class="secondary" (click)="copy(kdfOut())">Copy</button>
+            <button type="button" class="secondary" (click)="copy(kdfOut())">📋 Copy</button>
           }
         </div>
         @if (kdfOut()) {
@@ -122,7 +122,7 @@ interface KeyDetails {
     </div>
 
     <section class="panel">
-      <h3>Public / private key pair</h3>
+      <h3>🗝️ Public / private key pair</h3>
       <p class="note">
         RSA keys work for RSA-OAEP encryption and RS256 / PS256 JWTs; EC keys for ES256 / ES384 / ES512 JWTs. Keys are made
         in your browser and never leave it.
@@ -137,25 +137,25 @@ interface KeyDetails {
           <option value="EC-P521">EC P-521 (ES512)</option>
         </select>
         <button type="button" class="primary" [disabled]="busy()" (click)="genPair()">
-          {{ busy() ? 'Generating…' : 'Generate key pair' }}
+          {{ busy() ? '⏳ Generating…' : '🔑 Generate key pair' }}
         </button>
       </div>
       @if (pair(); as p) {
         <div class="grid2">
           <label class="field">
-            <span>Public key (share this)</span>
+            <span>🔓 Public key (share this)</span>
             <textarea class="tall" readonly [value]="p.publicPem"></textarea>
             <div class="bar">
-              <button type="button" class="secondary" (click)="copy(p.publicPem)">Copy</button>
-              <button type="button" class="secondary" (click)="save(p.publicPem, 'public.pem')">Download</button>
+              <button type="button" class="secondary" (click)="copy(p.publicPem)">📋 Copy</button>
+              <button type="button" class="secondary" (click)="save(p.publicPem, 'public.pem')">⬇️ Download</button>
             </div>
           </label>
           <label class="field">
-            <span>Private key (keep secret)</span>
+            <span>🔐 Private key (keep secret)</span>
             <textarea class="tall" readonly [value]="p.privatePem"></textarea>
             <div class="bar">
-              <button type="button" class="secondary" (click)="copy(p.privatePem)">Copy</button>
-              <button type="button" class="secondary" (click)="save(p.privatePem, 'private.pem')">Download</button>
+              <button type="button" class="secondary" (click)="copy(p.privatePem)">📋 Copy</button>
+              <button type="button" class="secondary" (click)="save(p.privatePem, 'private.pem')">⬇️ Download</button>
             </div>
           </label>
         </div>
@@ -163,13 +163,13 @@ interface KeyDetails {
     </section>
 
     <section class="panel">
-      <h3>Inspect a key</h3>
+      <h3>🔍 Inspect a key</h3>
       <p class="note">Paste a PEM public key (<code>BEGIN PUBLIC KEY</code>) or private key (<code>BEGIN PRIVATE KEY</code>) to see its type, size, fingerprint and JWK.</p>
       <textarea [(ngModel)]="inspectPem" spellcheck="false" placeholder="-----BEGIN PUBLIC KEY-----"></textarea>
       <div class="bar">
-        <button type="button" class="primary" (click)="inspect()">Show key details</button>
+        <button type="button" class="primary" (click)="inspect()">🔍 Show key details</button>
         <label class="secondary upload">
-          Open .pem file
+          📂 Open .pem file
           <input type="file" accept=".pem,.key,.pub,.txt" (change)="openPem($event)" hidden />
         </label>
       </div>
@@ -181,7 +181,7 @@ interface KeyDetails {
           }
         </table>
         <label class="field">
-          <span>JWK</span>
+          <span>🧾 JWK</span>
           <textarea readonly [value]="d.jwk"></textarea>
         </label>
       }

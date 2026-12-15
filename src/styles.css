@@ -987,3 +987,21 @@ button:disabled,
   background: rgb(255 255 255 / 22%);
   color: #fff;
 }
+
+/* Icons */
+.drop .drop-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+.drop.small .drop-icon {
+  display: none;
+}
+/* Emoji inside gradient-text headings keep their own colours. */
+.emoji {
+  color: #000;
+  -webkit-text-fill-color: initial;
+}
+p.error::before,
+.warn::before {
+  content: '⚠️ ';
+}

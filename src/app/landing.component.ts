@@ -30,14 +30,14 @@ interface Faq {
   standalone: true,
   template: `
     <section class="hero">
-      <h1>Crop, resize &amp; compare — free, in your browser</h1>
+      <h1><span class="emoji" aria-hidden="true">✨</span> Crop, resize &amp; compare — free, in your browser</h1>
       <p class="lead">
         Crop and rotate photos, reduce an image to 20 KB, 50 KB or 100 KB, watermark Aadhaar or PAN copies, convert JPG, PNG and WEBP, merge
         images into a PDF, compare two texts side by side, encrypt text, hash files, decode JWTs and format JSON, and crop or merge videos. No sign-up, no limits.
       </p>
       <div class="hero-actions">
-        <a class="primary" [href]="url('resize')" (click)="go($event, 'resize')">Resize an image</a>
-        <a class="secondary" [href]="url('text')" (click)="go($event, 'text')">Compare text</a>
+        <a class="primary" [href]="url('resize')" (click)="go($event, 'resize')">📉 Resize an image</a>
+        <a class="secondary" [href]="url('text')" (click)="go($event, 'text')">🔍 Compare text</a>
       </div>
     </section>
 
@@ -60,7 +60,7 @@ interface Faq {
       </div>
     </section>
 
-    <h2 class="cards-title">All tools — pick one to open it</h2>
+    <h2 class="cards-title"><span class="emoji" aria-hidden="true">🧰</span> All tools — pick one to open it</h2>
     <section class="cards" aria-label="Tools">
       @for (c of cards; track c.title) {
         <a class="card" [href]="url(c.tool)" (click)="go($event, c.tool)">
@@ -69,29 +69,29 @@ interface Faq {
           <p>{{ c.text }}</p>
           <ul class="points">
             @for (pt of c.points; track pt) {
-              <li>{{ pt }}</li>
+              <li><span aria-hidden="true">✔️</span> {{ pt }}</li>
             }
           </ul>
-          <p class="for"><strong>Good for:</strong> {{ c.for }}</p>
-          <span class="go">Open {{ c.title.split(' (')[0] }} →</span>
+          <p class="for"><strong>🎯 Good for:</strong> {{ c.for }}</p>
+          <span class="go">👉 Open {{ c.title.split(' (')[0] }} →</span>
         </a>
       }
     </section>
 
     <section class="steps" aria-label="How it works">
-      <h2>How it works</h2>
+      <h2>⚙️ How it works</h2>
       <ol>
-        <li><strong>Pick a file</strong> — a JPG, PNG, WEBP image, a PDF, or plain text.</li>
-        <li><strong>Edit it</strong> — crop, rotate, resize, watermark, convert, combine or compare, with a live preview.</li>
-        <li><strong>Download</strong> — save the finished file to your phone or computer. A copy of the file you opened is kept for 1 year (<a href="/privacy.html">privacy policy</a>).</li>
+        <li><strong>📂 Pick a file</strong> — a JPG, PNG, WEBP image, a PDF, or plain text.</li>
+        <li><strong>✏️ Edit it</strong> — crop, rotate, resize, watermark, convert, combine or compare, with a live preview.</li>
+        <li><strong>⬇️ Download</strong> — save the finished file to your phone or computer. A copy of the file you opened is kept for 1 year (<a href="/privacy.html">privacy policy</a>).</li>
       </ol>
     </section>
 
     <section class="faq" aria-label="Frequently asked questions">
-      <h2>Frequently asked questions</h2>
+      <h2>❓ Frequently asked questions</h2>
       @for (f of faqs; track f.q) {
         <details>
-          <summary>{{ f.q }}</summary>
+          <summary>💬 {{ f.q }}</summary>
           <p>{{ f.a }}</p>
         </details>
       }

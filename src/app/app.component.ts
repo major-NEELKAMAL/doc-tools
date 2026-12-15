@@ -24,12 +24,12 @@ export type ImageTool = 'crop' | 'resize' | 'watermark';
 export type Tool = ImageTool | CombineMode | 'convert' | 'dev' | 'text' | 'video-crop' | 'video-merge';
 
 /** Where the current image / result can be sent next. */
-const FORWARD_TARGETS: { id: ImageTool | CombineMode; label: string }[] = [
-  { id: 'crop', label: 'Crop' },
-  { id: 'resize', label: 'Resize' },
-  { id: 'watermark', label: 'Watermark' },
-  { id: 'combine', label: 'Combine' },
-  { id: 'pdf', label: 'Images to PDF' },
+const FORWARD_TARGETS: { id: ImageTool | CombineMode; label: string; icon: string }[] = [
+  { id: 'crop', label: 'Crop', icon: '✂️' },
+  { id: 'resize', label: 'Resize', icon: '📉' },
+  { id: 'watermark', label: 'Watermark', icon: '💧' },
+  { id: 'combine', label: 'Combine', icon: '🧩' },
+  { id: 'pdf', label: 'Images to PDF', icon: '📄' },
 ];
 
 @Component({

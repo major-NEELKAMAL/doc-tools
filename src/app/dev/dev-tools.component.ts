@@ -60,13 +60,13 @@ type Section = 'cipher' | 'keys' | 'hash' | 'jwt' | 'json' | 'encode' | 'generat
 })
 export class DevToolsComponent {
   readonly sections: { id: Section; label: string }[] = [
-    { id: 'cipher', label: 'Encrypt / Decrypt' },
-    { id: 'keys', label: 'Keys' },
-    { id: 'hash', label: 'Hash' },
-    { id: 'jwt', label: 'JWT' },
-    { id: 'json', label: 'JSON' },
-    { id: 'encode', label: 'Encode / Decode' },
-    { id: 'generate', label: 'Password · UUID · Time' },
+    { id: 'cipher', label: '🔒 Encrypt / Decrypt' },
+    { id: 'keys', label: '🔑 Keys' },
+    { id: 'hash', label: '#️⃣ Hash' },
+    { id: 'jwt', label: '🪙 JWT' },
+    { id: 'json', label: '🧾 JSON' },
+    { id: 'encode', label: '🔣 Encode / Decode' },
+    { id: 'generate', label: '🎲 Password · UUID · Time' },
   ];
   readonly section = signal<Section>('cipher');
 

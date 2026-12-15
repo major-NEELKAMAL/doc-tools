@@ -34,7 +34,7 @@ type KeySource = 'passphrase' | 'raw';
     <section class="panel">
       <div class="row wrap">
         <label class="field grow">
-          <span>Algorithm</span>
+          <span>🧮 Algorithm</span>
           <select [ngModel]="alg()" (ngModelChange)="setAlg($event)">
             <optgroup label="Symmetric (one shared key)">
               @for (c of ciphers; track c.id) {
@@ -49,7 +49,7 @@ type KeySource = 'passphrase' | 'raw';
         @if (info(); as c) {
           @if (c.keySizes.length > 1) {
             <label class="field">
-              <span>Key size</span>
+              <span>📏 Key size</span>
               <select [ngModel]="bits()" (ngModelChange)="bits.set(+$event)">
                 @for (b of c.keySizes; track b) {
                   <option [value]="b">{{ b }}-bit</option>
@@ -58,7 +58,7 @@ type KeySource = 'passphrase' | 'raw';
             </label>
           }
           <label class="field">
-            <span>Key from</span>
+            <span>🔑 Key from</span>
             <select [ngModel]="source()" (ngModelChange)="source.set($event)">
               <option value="passphrase">Passphrase</option>
               <option value="raw">Key + IV (hex)</option>
@@ -66,7 +66,7 @@ type KeySource = 'passphrase' | 'raw';
           </label>
         }
         <label class="field">
-          <span>Ciphertext as</span>
+          <span>🔤 Ciphertext as</span>
           <select [(ngModel)]="format">
             <option value="base64">Base64</option>
             <option value="hex">Hex</option>
@@ -79,17 +79,17 @@ type KeySource = 'passphrase' | 'raw';
         @if (source() === 'passphrase') {
           <div class="row wrap">
             <label class="field grow">
-              <span>Passphrase</span>
+              <span>🔑 Passphrase</span>
               <input type="text" [(ngModel)]="passphrase" autocomplete="off" spellcheck="false" />
             </label>
             <label class="field">
-              <span>PBKDF2 iterations</span>
+              <span>🔁 PBKDF2 iterations</span>
               <input type="number" min="1" [(ngModel)]="iterations" />
             </label>
           </div>
           @if (c.openssl) {
             <p class="note">
-              OpenSSL compatible:
+              🐚 OpenSSL compatible:
               <code>openssl enc -{{ c.openssl(bits()) }} -pbkdf2 -iter {{ iterations }} -md sha256 {{ format === 'base64' ? '-a -A' : '' }}</code>
               (add <code>-d</code> to decrypt).
             </p>
@@ -98,18 +98,18 @@ type KeySource = 'passphrase' | 'raw';
           }
         } @else {
           <label class="field">
-            <span>Key (hex, {{ bits() / 8 }} bytes)</span>
+            <span>🗝️ Key (hex, {{ bits() / 8 }} bytes)</span>
             <div class="bar">
               <input class="mono grow" type="text" [(ngModel)]="keyHex" spellcheck="false" />
-              <button type="button" class="secondary" (click)="newKey()">Generate</button>
+              <button type="button" class="secondary" (click)="newKey()">🎲 Generate</button>
             </div>
           </label>
           @if (c.ivBytes) {
             <label class="field">
-              <span>IV / nonce (hex, {{ c.ivBytes }} bytes) <em>new random one per message</em></span>
+              <span>🎲 IV / nonce (hex, {{ c.ivBytes }} bytes) <em>new random one per message</em></span>
               <div class="bar">
                 <input class="mono grow" type="text" [(ngModel)]="ivHex" spellcheck="false" />
-                <button type="button" class="secondary" (click)="newIv()">Generate</button>
+                <button type="button" class="secondary" (click)="newIv()">🎲 Generate</button>
               </div>
             </label>
             <label class="check">
@@ -125,35 +125,35 @@ type KeySource = 'passphrase' | 'raw';
         </p>
         <div class="grid2">
           <label class="field">
-            <span>Public key (PEM) — to encrypt</span>
+            <span>🔓 Public key (PEM) — to encrypt</span>
             <textarea [(ngModel)]="publicPem" spellcheck="false" placeholder="-----BEGIN PUBLIC KEY-----"></textarea>
           </label>
           <label class="field">
-            <span>Private key (PEM) — to decrypt</span>
+            <span>🔐 Private key (PEM) — to decrypt</span>
             <textarea [(ngModel)]="privatePem" spellcheck="false" placeholder="-----BEGIN PRIVATE KEY-----"></textarea>
           </label>
         </div>
         <div class="bar">
-          <button type="button" class="secondary" [disabled]="busy()" (click)="newRsa()">Generate a 2048-bit key pair</button>
+          <button type="button" class="secondary" [disabled]="busy()" (click)="newRsa()">🔑 Generate a 2048-bit key pair</button>
         </div>
       }
     </section>
 
     <div class="grid2">
       <section class="panel">
-        <h3>Plain text</h3>
+        <h3>📝 Plain text</h3>
         <textarea class="tall" [(ngModel)]="plain" spellcheck="false" placeholder="Text to encrypt…"></textarea>
         <div class="bar">
-          <button type="button" class="primary" [disabled]="busy()" (click)="encrypt()">Encrypt →</button>
-          <button type="button" class="secondary" (click)="copy(plain)">Copy</button>
+          <button type="button" class="primary" [disabled]="busy()" (click)="encrypt()">🔒 Encrypt →</button>
+          <button type="button" class="secondary" (click)="copy(plain)">📋 Copy</button>
         </div>
       </section>
       <section class="panel">
-        <h3>Encrypted ({{ format === 'hex' ? 'hex' : 'Base64' }})</h3>
+        <h3>🔒 Encrypted ({{ format === 'hex' ? 'hex' : 'Base64' }})</h3>
         <textarea class="tall" [(ngModel)]="cipher" spellcheck="false" placeholder="Ciphertext to decrypt…"></textarea>
         <div class="bar">
-          <button type="button" class="primary" [disabled]="busy()" (click)="decrypt()">← Decrypt</button>
-          <button type="button" class="secondary" (click)="copy(cipher)">Copy</button>
+          <button type="button" class="primary" [disabled]="busy()" (click)="decrypt()">← 🔓 Decrypt</button>
+          <button type="button" class="secondary" (click)="copy(cipher)">📋 Copy</button>
         </div>
       </section>
     </div>

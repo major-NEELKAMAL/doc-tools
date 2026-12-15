@@ -14,11 +14,11 @@ type HashOut = 'hex' | 'HEX' | 'base64';
   imports: [FormsModule],
   template: `
     <section class="panel">
-      <h3>Hash / checksum</h3>
+      <h3>#️⃣ Hash / checksum</h3>
       <div class="bar">
         <nav class="tabs">
-          <button type="button" [class.active]="source() === 'text'" (click)="source.set('text'); run()">Text</button>
-          <button type="button" [class.active]="source() === 'file'" (click)="source.set('file'); run()">File</button>
+          <button type="button" [class.active]="source() === 'text'" (click)="source.set('text'); run()">📝 Text</button>
+          <button type="button" [class.active]="source() === 'file'" (click)="source.set('file'); run()">📁 File</button>
         </nav>
         <select class="mono" [ngModel]="out()" (ngModelChange)="out.set($event)">
           <option value="hex">hex (lower case)</option>
@@ -31,12 +31,13 @@ type HashOut = 'hex' | 'HEX' | 'base64';
       } @else {
         <label class="drop" (dragover)="$event.preventDefault()" (drop)="onDrop($event)">
           <input type="file" (change)="onFile($event)" hidden />
+          <span class="drop-icon" aria-hidden="true">📂</span>
           <strong>{{ file()?.name ?? 'Click to choose a file' }}</strong>
           <span>{{ file() ? fileSize() : 'or drag & drop — it is read in your browser, not uploaded' }}</span>
         </label>
       }
       <label class="field">
-        <span>Expected hash <em>optional — paste a published checksum to verify it</em></span>
+        <span>🎯 Expected hash <em>optional — paste a published checksum to verify it</em></span>
         <input class="mono" type="text" [(ngModel)]="expected" spellcheck="false" />
       </label>
       <table class="kv">
@@ -45,11 +46,11 @@ type HashOut = 'hex' | 'HEX' | 'base64';
             <td>
               {{ h.id }}
               @if (h.weak) {
-                <small class="weak" title="Collisions are known — fine for checksums, not for security">weak</small>
+                <small class="weak" title="Collisions are known — fine for checksums, not for security">⚠️ weak</small>
               }
             </td>
             <td class="val">{{ shown(h.id) }}</td>
-            <td><button type="button" class="link" (click)="copy(shown(h.id))">Copy</button></td>
+            <td><button type="button" class="link" (click)="copy(shown(h.id))">📋 Copy</button></td>
           </tr>
         }
       </table>
@@ -62,15 +63,15 @@ type HashOut = 'hex' | 'HEX' | 'base64';
 
     <div class="grid2">
       <section class="panel">
-        <h3>HMAC</h3>
+        <h3>🔏 HMAC</h3>
         <p class="note">A keyed hash: proves a message came from someone who knows the secret (used by webhooks and APIs).</p>
         <div class="row">
           <label class="field grow">
-            <span>Secret key</span>
+            <span>🔑 Secret key</span>
             <input type="text" [(ngModel)]="hmacKey" (ngModelChange)="runHmac()" autocomplete="off" spellcheck="false" />
           </label>
           <label class="field">
-            <span>Key is</span>
+            <span>🗂️ Key is</span>
             <select [(ngModel)]="hmacKeyFormat" (ngModelChange)="runHmac()">
               <option value="text">Text</option>
               <option value="hex">Hex</option>
@@ -87,40 +88,40 @@ type HashOut = 'hex' | 'HEX' | 'base64';
           </label>
         </div>
         <label class="field">
-          <span>Message</span>
+          <span>💬 Message</span>
           <textarea [(ngModel)]="hmacMessage" (ngModelChange)="runHmac()" spellcheck="false"></textarea>
         </label>
         @if (hmacOut(); as h) {
           <table class="kv">
-            <tr><td>Hex</td><td class="val">{{ h.hex }}</td><td><button type="button" class="link" (click)="copy(h.hex)">Copy</button></td></tr>
-            <tr><td>Base64</td><td class="val">{{ h.b64 }}</td><td><button type="button" class="link" (click)="copy(h.b64)">Copy</button></td></tr>
+            <tr><td>Hex</td><td class="val">{{ h.hex }}</td><td><button type="button" class="link" (click)="copy(h.hex)">📋 Copy</button></td></tr>
+            <tr><td>Base64</td><td class="val">{{ h.b64 }}</td><td><button type="button" class="link" (click)="copy(h.b64)">📋 Copy</button></td></tr>
           </table>
         }
       </section>
 
       <section class="panel">
-        <h3>bcrypt (password hashing)</h3>
+        <h3>🧂 bcrypt (password hashing)</h3>
         <p class="note">For storing passwords: slow on purpose and salted. Each hash is different even for the same password.</p>
         <label class="field">
-          <span>Password</span>
+          <span>🔒 Password</span>
           <input type="text" [(ngModel)]="bcryptPassword" autocomplete="off" spellcheck="false" />
         </label>
         <label class="field">
-          <span>Cost (rounds) <em>{{ bcryptCost }} — about {{ costTime() }}</em></span>
+          <span>⏱️ Cost (rounds) <em>{{ bcryptCost }} — about {{ costTime() }}</em></span>
           <input type="range" min="4" max="15" [(ngModel)]="bcryptCost" />
         </label>
         <div class="bar">
           <button type="button" class="primary" [disabled]="busy()" (click)="makeBcrypt()">
-            {{ busy() ? 'Hashing…' : 'Create hash' }}
+            {{ busy() ? '⏳ Hashing…' : '🔨 Create hash' }}
           </button>
         </div>
         <label class="field">
-          <span>bcrypt hash <em>paste one to verify the password above</em></span>
+          <span>🧂 bcrypt hash <em>paste one to verify the password above</em></span>
           <input class="mono" type="text" [(ngModel)]="bcryptHashText" spellcheck="false" placeholder="$2b$10$…" />
         </label>
         <div class="bar">
-          <button type="button" class="secondary" [disabled]="busy()" (click)="checkBcrypt()">Verify password</button>
-          <button type="button" class="secondary" (click)="copy(bcryptHashText)">Copy</button>
+          <button type="button" class="secondary" [disabled]="busy()" (click)="checkBcrypt()">✅ Verify password</button>
+          <button type="button" class="secondary" (click)="copy(bcryptHashText)">📋 Copy</button>
         </div>
         @if (bcryptResult(); as r) {
           <p [class]="r.ok ? 'ok' : 'bad'">{{ r.text }}</p>

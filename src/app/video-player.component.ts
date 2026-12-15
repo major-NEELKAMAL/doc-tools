@@ -43,7 +43,7 @@ import { formatTime } from './video-api';
             <button type="button" (click)="toggleMute()" [title]="muted() || !volume() ? 'Unmute' : 'Mute'">
               {{ muted() || !volume() ? '🔇' : volume() < 0.5 ? '🔉' : '🔊' }}
             </button>
-            <button type="button" class="txt" (click)="setVolume(0)" title="Minimum volume">Min</button>
+            <button type="button" class="txt" (click)="setVolume(0)" title="Minimum volume">🔈 Min</button>
             <input
               class="vol"
               type="range"
@@ -54,12 +54,12 @@ import { formatTime } from './video-api';
               (input)="setVolume(+$any($event.target).value)"
               aria-label="Volume"
             />
-            <button type="button" class="txt" (click)="setVolume(1)" title="Maximum volume">Max</button>
+            <button type="button" class="txt" (click)="setVolume(1)" title="Maximum volume">🔊 Max</button>
           </span>
           <span class="group">
             <select (change)="setRate(+$any($event.target).value)" title="Playback speed">
               @for (r of rates; track r) {
-                <option [value]="r" [selected]="r === rate()">{{ r }}×</option>
+                <option [value]="r" [selected]="r === rate()">🐇 {{ r }}×</option>
               }
             </select>
             <button type="button" (click)="fullscreen()" title="Fullscreen" aria-label="Fullscreen">⛶</button>

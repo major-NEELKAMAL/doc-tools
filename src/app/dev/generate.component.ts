@@ -27,9 +27,9 @@ function randomInt(n: number): number {
   template: `
     <div class="grid2">
       <section class="panel">
-        <h3>Password generator</h3>
+        <h3>🔑 Password generator</h3>
         <label class="field">
-          <span>Length <em>{{ pwLength }}</em></span>
+          <span>📏 Length <em>{{ pwLength }}</em></span>
           <input type="range" min="6" max="128" [(ngModel)]="pwLength" (ngModelChange)="genPasswords()" />
         </label>
         <div class="checks">
@@ -45,8 +45,8 @@ function randomInt(n: number): number {
         </label>
         <textarea readonly [value]="passwords().join('\\n')"></textarea>
         <div class="bar">
-          <button type="button" class="primary" (click)="genPasswords()">Generate</button>
-          <button type="button" class="secondary" (click)="copy(passwords().join('\\n'))">Copy</button>
+          <button type="button" class="primary" (click)="genPasswords()">🎲 Generate</button>
+          <button type="button" class="secondary" (click)="copy(passwords().join('\\n'))">📋 Copy</button>
           <span [class]="entropy() >= 80 ? 'ok' : entropy() >= 60 ? 'note' : 'bad'">
             {{ entropy() }} bits — {{ entropy() >= 100 ? 'very strong' : entropy() >= 80 ? 'strong' : entropy() >= 60 ? 'fair' : 'weak' }}
           </span>
@@ -54,7 +54,7 @@ function randomInt(n: number): number {
       </section>
 
       <section class="panel">
-        <h3>UUID generator (v4)</h3>
+        <h3>🆔 UUID generator (v4)</h3>
         <div class="row">
           <label class="field grow">
             <span>How many</span>
@@ -68,22 +68,22 @@ function randomInt(n: number): number {
         </div>
         <textarea class="tall" readonly [value]="uuids().join('\\n')"></textarea>
         <div class="bar">
-          <button type="button" class="primary" (click)="genUuids()">Generate</button>
-          <button type="button" class="secondary" (click)="copy(uuids().join('\\n'))">Copy</button>
+          <button type="button" class="primary" (click)="genUuids()">🎲 Generate</button>
+          <button type="button" class="secondary" (click)="copy(uuids().join('\\n'))">📋 Copy</button>
         </div>
       </section>
     </div>
 
     <section class="panel">
-      <h3>Unix timestamp converter</h3>
-      <p class="note">Now: <code>{{ nowSec() }}</code> seconds · <code>{{ nowSec() * 1000 }}</code> ms</p>
+      <h3>🕒 Unix timestamp converter</h3>
+      <p class="note">⏰ Now: <code>{{ nowSec() }}</code> seconds · <code>{{ nowSec() * 1000 }}</code> ms</p>
       <div class="grid2">
         <div class="col">
           <label class="field">
-            <span>Timestamp <em>seconds or milliseconds</em></span>
+            <span>🔢 Timestamp <em>seconds or milliseconds</em></span>
             <div class="bar">
               <input class="mono grow" type="text" [(ngModel)]="tsInput" (ngModelChange)="fromTs()" />
-              <button type="button" class="secondary" (click)="tsInput = '' + nowSec(); fromTs()">Now</button>
+              <button type="button" class="secondary" (click)="tsInput = '' + nowSec(); fromTs()">⏱️ Now</button>
             </div>
           </label>
           @if (tsResult(); as r) {
@@ -96,13 +96,13 @@ function randomInt(n: number): number {
         </div>
         <div class="col">
           <label class="field">
-            <span>Date &amp; time (your time zone)</span>
+            <span>📅 Date &amp; time (your time zone)</span>
             <input class="mono" type="datetime-local" step="1" [(ngModel)]="dateInput" (ngModelChange)="fromDate()" />
           </label>
           @if (dateResult(); as d) {
             <table class="kv">
-              <tr><td>Seconds</td><td class="val">{{ d.s }}</td><td><button type="button" class="link" (click)="copy('' + d.s)">Copy</button></td></tr>
-              <tr><td>Milliseconds</td><td class="val">{{ d.ms }}</td><td><button type="button" class="link" (click)="copy('' + d.ms)">Copy</button></td></tr>
+              <tr><td>Seconds</td><td class="val">{{ d.s }}</td><td><button type="button" class="link" (click)="copy('' + d.s)">📋 Copy</button></td></tr>
+              <tr><td>Milliseconds</td><td class="val">{{ d.ms }}</td><td><button type="button" class="link" (click)="copy('' + d.ms)">📋 Copy</button></td></tr>
             </table>
           }
         </div>

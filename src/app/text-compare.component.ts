@@ -15,9 +15,9 @@ type Side = 'left' | 'right';
       @for (side of sides; track side.key) {
         <section class="panel side">
           <div class="side-head">
-            <strong>{{ side.label }}</strong>
+            <strong>{{ side.key === 'left' ? '📄' : '📝' }} {{ side.label }}</strong>
             <label class="secondary upload">
-              Upload file
+              📤 Upload file
               <input
                 type="file"
                 accept=".txt,.md,.json,.csv,.xml,.yaml,.yml,.log,text/*"
@@ -37,12 +37,12 @@ type Side = 'left' | 'right';
     </div>
 
     <div class="actions">
-      <button type="button" class="primary" (click)="compare()">Compare</button>
+      <button type="button" class="primary" (click)="compare()">🔍 Compare</button>
       <nav class="tabs">
-        <button type="button" [class.active]="viewMode() === 'side'" (click)="viewMode.set('side')">Side by side</button>
-        <button type="button" [class.active]="viewMode() === 'unified'" (click)="viewMode.set('unified')">Unified</button>
+        <button type="button" [class.active]="viewMode() === 'side'" (click)="viewMode.set('side')">↔️ Side by side</button>
+        <button type="button" [class.active]="viewMode() === 'unified'" (click)="viewMode.set('unified')">📜 Unified</button>
       </nav>
-      <button type="button" class="link" (click)="clearAll()">Clear all</button>
+      <button type="button" class="link" (click)="clearAll()">🧹 Clear all</button>
     </div>
     @if (error()) {
       <p class="error">{{ error() }}</p>
@@ -58,7 +58,7 @@ type Side = 'left' | 'right';
           }
         </div>
       } @else {
-        <p class="empty">Click Compare to see the differences</p>
+        <p class="empty">🔍 Click Compare to see the differences</p>
       }
     </section>
   `,

@@ -50,7 +50,7 @@ const CODECS: { id: Codec; label: string; encode: (s: string) => string; decode:
   template: `
     <section class="panel">
       <div class="bar">
-        <span class="note">Encoding:</span>
+        <span class="note">🔣 Encoding:</span>
         <nav class="chips">
           @for (c of codecs; track c.id) {
             <button type="button" class="secondary" [class.active]="codec() === c.id" (click)="codec.set(c.id); message.set(null)">
@@ -59,23 +59,23 @@ const CODECS: { id: Codec; label: string; encode: (s: string) => string; decode:
           }
         </nav>
       </div>
-      <p class="note">Encoding is not encryption — anyone can decode it. Use the Encrypt tab to keep data secret.</p>
+      <p class="note">💡 Encoding is not encryption — anyone can decode it. Use the Encrypt tab to keep data secret.</p>
     </section>
     <div class="grid2">
       <section class="panel">
-        <h3>Plain text</h3>
+        <h3>📝 Plain text</h3>
         <textarea class="tall" [(ngModel)]="plain" spellcheck="false"></textarea>
         <div class="bar">
-          <button type="button" class="primary" (click)="encode()">Encode →</button>
-          <button type="button" class="secondary" (click)="copy(plain)">Copy</button>
+          <button type="button" class="primary" (click)="encode()">🔣 Encode →</button>
+          <button type="button" class="secondary" (click)="copy(plain)">📋 Copy</button>
         </div>
       </section>
       <section class="panel">
-        <h3>Encoded</h3>
+        <h3>🔣 Encoded</h3>
         <textarea class="tall" [(ngModel)]="encoded" spellcheck="false"></textarea>
         <div class="bar">
-          <button type="button" class="primary" (click)="decode()">← Decode</button>
-          <button type="button" class="secondary" (click)="copy(encoded)">Copy</button>
+          <button type="button" class="primary" (click)="decode()">← 📝 Decode</button>
+          <button type="button" class="secondary" (click)="copy(encoded)">📋 Copy</button>
           <button type="button" class="link" (click)="swap()">⇄ Swap</button>
         </div>
       </section>

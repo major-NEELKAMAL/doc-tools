@@ -39,7 +39,7 @@ interface Decoded {
   template: `
     <div class="grid2">
       <section class="panel">
-        <h3>Decode &amp; verify a token</h3>
+        <h3>🔓 Decode &amp; verify a token</h3>
         <textarea class="tall token" [ngModel]="token()" (ngModelChange)="token.set($event.trim()); verifyResult.set(null)" spellcheck="false" placeholder="Paste a JWT (eyJhbGciOi…)"></textarea>
         @if (decoded(); as d) {
           <p class="colored">
@@ -51,11 +51,11 @@ interface Decoded {
         }
 
         @if (decoded(); as d) {
-          <h3>Verify signature <small class="note">({{ d.header['alg'] }})</small></h3>
+          <h3>🛡️ Verify signature <small class="note">({{ d.header['alg'] }})</small></h3>
           @if (String(d.header['alg']).startsWith('HS')) {
             <div class="row">
               <label class="field grow">
-                <span>Secret</span>
+                <span>🔑 Secret</span>
                 <input type="text" [(ngModel)]="verifySecret" autocomplete="off" spellcheck="false" />
               </label>
               <label class="check">
@@ -64,12 +64,12 @@ interface Decoded {
             </div>
           } @else if (d.header['alg'] !== 'none') {
             <label class="field">
-              <span>Public key (PEM)</span>
+              <span>🔓 Public key (PEM)</span>
               <textarea [(ngModel)]="verifyKey" spellcheck="false" placeholder="-----BEGIN PUBLIC KEY-----"></textarea>
             </label>
           }
           <div class="bar">
-            <button type="button" class="primary" (click)="verify()">Verify signature</button>
+            <button type="button" class="primary" (click)="verify()">✅ Verify signature</button>
           </div>
           @if (verifyResult(); as r) {
             <p [class]="r.ok ? 'ok' : 'bad'">{{ r.text }}</p>
@@ -79,11 +79,11 @@ interface Decoded {
 
       <section class="panel">
         @if (decoded(); as d) {
-          <h3>Header</h3>
+          <h3>🏷️ Header</h3>
           <pre class="json">{{ d.headerJson }}</pre>
-          <h3>Payload</h3>
+          <h3>📦 Payload</h3>
           <pre class="json">{{ d.payloadJson }}</pre>
-          <h3>Claims</h3>
+          <h3>📜 Claims</h3>
           <table class="kv">
             @for (c of d.claims; track c.key) {
               <tr>
@@ -98,21 +98,21 @@ interface Decoded {
             }
           </table>
           <div class="bar">
-            <button type="button" class="secondary" (click)="copy(d.payloadJson)">Copy payload</button>
-            <button type="button" class="secondary" (click)="editDecoded(d)">Edit &amp; re-sign below ↓</button>
+            <button type="button" class="secondary" (click)="copy(d.payloadJson)">📋 Copy payload</button>
+            <button type="button" class="secondary" (click)="editDecoded(d)">✏️ Edit &amp; re-sign below ↓</button>
           </div>
         } @else {
-          <p class="empty">The decoded header, payload and claims show up here</p>
+          <p class="empty">🔓 The decoded header, payload and claims show up here</p>
         }
       </section>
     </div>
 
     <section class="panel">
-      <h3>Create a token</h3>
+      <h3>🪙 Create a token</h3>
       <div class="grid2">
         <div class="col">
           <label class="field">
-            <span>Algorithm</span>
+            <span>🧮 Algorithm</span>
             <select [(ngModel)]="signAlg">
               @for (a of algs; track a) {
                 <option [value]="a">{{ a }}</option>
@@ -120,39 +120,39 @@ interface Decoded {
             </select>
           </label>
           <label class="field">
-            <span>Payload (JSON)</span>
+            <span>📦 Payload (JSON)</span>
             <textarea class="tall" [(ngModel)]="signPayload" spellcheck="false"></textarea>
           </label>
           <div class="bar">
-            <button type="button" class="secondary" (click)="setClaim('iat', 0)">+ iat now</button>
-            <button type="button" class="secondary" (click)="setClaim('exp', 3600)">+ exp 1 hour</button>
-            <button type="button" class="secondary" (click)="setClaim('exp', 86400)">+ exp 1 day</button>
-            <button type="button" class="secondary" (click)="setClaim('jti')">+ jti</button>
+            <button type="button" class="secondary" (click)="setClaim('iat', 0)">🕒 + iat now</button>
+            <button type="button" class="secondary" (click)="setClaim('exp', 3600)">⏰ + exp 1 hour</button>
+            <button type="button" class="secondary" (click)="setClaim('exp', 86400)">📅 + exp 1 day</button>
+            <button type="button" class="secondary" (click)="setClaim('jti')">🆔 + jti</button>
           </div>
         </div>
         <div class="col">
           @if (signAlg.startsWith('HS')) {
             <label class="field">
-              <span>Secret <em>at least {{ +signAlg.slice(2) / 8 }} bytes for {{ signAlg }}</em></span>
+              <span>🔑 Secret <em>at least {{ +signAlg.slice(2) / 8 }} bytes for {{ signAlg }}</em></span>
               <div class="bar">
                 <input class="mono grow" type="text" [(ngModel)]="signSecret" autocomplete="off" spellcheck="false" />
-                <button type="button" class="secondary" (click)="randomSecret()">Random</button>
+                <button type="button" class="secondary" (click)="randomSecret()">🎲 Random</button>
               </div>
             </label>
           } @else {
             <label class="field">
-              <span>Private key (PEM) <em>{{ signAlg.startsWith('ES') ? 'EC ' + curve(signAlg) : 'RSA' }} — make one in the Keys tab</em></span>
+              <span>🔐 Private key (PEM) <em>{{ signAlg.startsWith('ES') ? 'EC ' + curve(signAlg) : 'RSA' }} — make one in the Keys tab</em></span>
               <textarea class="tall" [(ngModel)]="signKey" spellcheck="false" placeholder="-----BEGIN PRIVATE KEY-----"></textarea>
             </label>
           }
           <div class="bar">
-            <button type="button" class="primary" (click)="sign()">Create token</button>
+            <button type="button" class="primary" (click)="sign()">🪙 Create token</button>
           </div>
           @if (signed()) {
             <textarea readonly class="token" [value]="signed()"></textarea>
             <div class="bar">
-              <button type="button" class="secondary" (click)="copy(signed())">Copy token</button>
-              <button type="button" class="secondary" (click)="openSigned()">Decode it ↑</button>
+              <button type="button" class="secondary" (click)="copy(signed())">📋 Copy token</button>
+              <button type="button" class="secondary" (click)="openSigned()">🔍 Decode it ↑</button>
             </div>
           }
         </div>

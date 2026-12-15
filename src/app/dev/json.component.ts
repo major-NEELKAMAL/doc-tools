@@ -102,13 +102,13 @@ export class JsonNodeComponent {
     <div class="grid2">
       <section class="panel">
         <div class="bar">
-          <h3 class="grow">JSON input</h3>
+          <h3 class="grow">📥 JSON input</h3>
           <label class="secondary upload">
-            Open file
+            📂 Open file
             <input type="file" accept=".json,.txt,.csv,application/json,text/*" (change)="openFile($event)" hidden />
           </label>
-          <button type="button" class="secondary" (click)="loadSample()">Sample</button>
-          <button type="button" class="link" (click)="text.set('')">Clear</button>
+          <button type="button" class="secondary" (click)="loadSample()">🧪 Sample</button>
+          <button type="button" class="link" (click)="text.set('')">🧹 Clear</button>
         </div>
         <textarea class="editor" [ngModel]="text()" (ngModelChange)="text.set($event)" spellcheck="false" placeholder='Paste JSON, e.g. {"name": "value"}'></textarea>
         <div class="bar">
@@ -117,18 +117,18 @@ export class JsonNodeComponent {
             <option value="4">4 spaces</option>
             <option value="tab">Tab</option>
           </select>
-          <button type="button" class="primary" (click)="format()">Format</button>
-          <button type="button" class="secondary" (click)="minify()">Minify</button>
-          <button type="button" class="secondary" (click)="sortKeys()">Sort keys</button>
-          <button type="button" class="secondary" (click)="copy(text())">Copy</button>
-          <button type="button" class="secondary" (click)="download()">Download</button>
+          <button type="button" class="primary" (click)="format()">✨ Format</button>
+          <button type="button" class="secondary" (click)="minify()">🗜️ Minify</button>
+          <button type="button" class="secondary" (click)="sortKeys()">🔤 Sort keys</button>
+          <button type="button" class="secondary" (click)="copy(text())">📋 Copy</button>
+          <button type="button" class="secondary" (click)="download()">⬇️ Download</button>
         </div>
         <div class="bar">
-          <span class="note">Convert:</span>
-          <button type="button" class="secondary" (click)="escape()">Escape as string</button>
-          <button type="button" class="secondary" (click)="unescape()">Unescape string</button>
-          <button type="button" class="secondary" (click)="toCsv()">JSON → CSV</button>
-          <button type="button" class="secondary" (click)="fromCsv()">CSV → JSON</button>
+          <span class="note">🔄 Convert:</span>
+          <button type="button" class="secondary" (click)="escape()">🧵 Escape as string</button>
+          <button type="button" class="secondary" (click)="unescape()">🪡 Unescape string</button>
+          <button type="button" class="secondary" (click)="toCsv()">📊 JSON → CSV</button>
+          <button type="button" class="secondary" (click)="fromCsv()">🧾 CSV → JSON</button>
         </div>
         @if (parsed().error; as err) {
           <p class="bad">✗ {{ err }}</p>
@@ -140,12 +140,12 @@ export class JsonNodeComponent {
       <section class="panel">
         <div class="bar">
           <nav class="tabs grow">
-            <button type="button" [class.active]="view() === 'tree'" (click)="view.set('tree')">Tree</button>
-            <button type="button" [class.active]="view() === 'text'" (click)="view.set('text')">Formatted</button>
+            <button type="button" [class.active]="view() === 'tree'" (click)="view.set('tree')">🌳 Tree</button>
+            <button type="button" [class.active]="view() === 'text'" (click)="view.set('text')">📃 Formatted</button>
           </nav>
         </div>
         <label class="field">
-          <span>Query <em>e.g. $.users[0].name — or click a key in the tree</em></span>
+          <span>🔎 Query <em>e.g. $.users[0].name — or click a key in the tree</em></span>
           <input class="mono" type="text" [ngModel]="query()" (ngModelChange)="query.set($event)" spellcheck="false" />
         </label>
         @if (query().trim() && query().trim() !== '$') {
@@ -154,7 +154,7 @@ export class JsonNodeComponent {
               <p class="bad">{{ q.error }}</p>
             } @else {
               <pre class="out small">{{ q.text }}</pre>
-              <div class="bar"><button type="button" class="secondary" (click)="copy(q.text)">Copy value</button></div>
+              <div class="bar"><button type="button" class="secondary" (click)="copy(q.text)">📋 Copy value</button></div>
             }
           }
         }
@@ -166,7 +166,7 @@ export class JsonNodeComponent {
               <pre class="out">{{ pretty() }}</pre>
             }
           } @else {
-            <p class="empty">The JSON tree shows up here</p>
+            <p class="empty">🌳 The JSON tree shows up here</p>
           }
         </div>
       </section>

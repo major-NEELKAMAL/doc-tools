@@ -44,21 +44,22 @@ interface Source {
           (drop)="onDrop($event)"
         >
           <input type="file" [accept]="accept" (change)="onFileInput($event)" hidden />
+          <span class="drop-icon" aria-hidden="true">🎬</span>
           <strong>Click to choose a video</strong>
           <span>or drag &amp; drop here</span>
           <small>MP4, WEBM, MOV or MKV — up to 1 GB</small>
         </label>
       } @else {
         <div class="file">
-          <span class="name" [title]="source()!.file.name">{{ source()!.file.name }}</span>
-          <button type="button" class="link" (click)="clear()">Change</button>
+          <span class="name" [title]="source()!.file.name">🎬 {{ source()!.file.name }}</span>
+          <button type="button" class="link" (click)="clear()">🔁 Change</button>
         </div>
         @if (uploadState() !== 'done') {
           <div class="upload-state">
             @if (uploadState() === 'failed') {
               <span class="error">Upload failed — it will retry when you cut.</span>
             } @else {
-              <span>Uploading {{ (uploadProgress() * 100).toFixed(0) }}% of {{ fsize(source()!.file.size) }}</span>
+              <span>⏫ Uploading {{ (uploadProgress() * 100).toFixed(0) }}% of {{ fsize(source()!.file.size) }}</span>
               <progress [value]="uploadProgress()" max="1"></progress>
             }
           </div>
@@ -72,7 +73,7 @@ interface Source {
         </p>
         @for (t of times; track t.key) {
           <fieldset class="time">
-            <legend>{{ t.label }}</legend>
+            <legend>{{ t.key === 'from' ? '⏮️' : '⏭️' }} {{ t.label }}</legend>
             <div class="hms">
               @for (u of units; track u.key) {
                 <label>
@@ -89,7 +90,7 @@ interface Source {
                   <small>{{ u.label }}</small>
                 </label>
               }
-              <button type="button" class="secondary" (click)="useCurrent(t.key)">Use player time</button>
+              <button type="button" class="secondary" (click)="useCurrent(t.key)">⏱️ Use player time</button>
             </div>
             @if (t.key === 'to') {
               <small class="hint-left">Empty = remove to the end of the video</small>
@@ -98,7 +99,7 @@ interface Source {
         }
         <label class="check">
           <input type="checkbox" [(ngModel)]="exact" />
-          Exact cut (slower — re-encodes to MP4)
+          🎯 Exact cut (slower — re-encodes to MP4)
         </label>
 
         @if (error()) {
@@ -106,21 +107,21 @@ interface Source {
         }
 
         @if (phase() !== 'idle') {
-          <p class="step">{{ phase() === 'uploading' ? 'Waiting for the upload to finish…' : 'Cutting on the server…' }}</p>
+          <p class="step">{{ phase() === 'uploading' ? '⏫ Waiting for the upload to finish…' : '⚙️ Cutting on the server…' }}</p>
           <progress [value]="phase() === 'uploading' ? uploadProgress() : progress()" max="1"></progress>
-          <button type="button" class="secondary" (click)="cancel()">Cancel</button>
+          <button type="button" class="secondary" (click)="cancel()">⛔ Cancel</button>
         } @else {
-          <button type="button" class="primary" (click)="crop()">Cut out this part</button>
+          <button type="button" class="primary" (click)="crop()">✂️ Cut out this part</button>
         }
 
         @if (result(); as r) {
-          <a class="download" [attr.href]="r.downloadUrl">Download edited video</a>
+          <a class="download" [attr.href]="r.downloadUrl">⬇️ Download edited video</a>
           <small class="hint">{{ r.name }} · {{ fsize(r.size) }}</small>
           <small class="note">Every cut starts from the original video — change the times and cut again anytime.</small>
           <div class="forward">
-            <span>Use this result in</span>
+            <span>➡️ Use this result in</span>
             <div class="chips">
-              <button type="button" class="secondary" (click)="merge.emit()">Video merge →</button>
+              <button type="button" class="secondary" (click)="merge.emit()">🎞️ Video merge →</button>
             </div>
           </div>
         }
@@ -134,13 +135,13 @@ interface Source {
       @if (playingUrl(); as url) {
         @if (result()) {
           <div class="tabs">
-            <button type="button" [class.active]="view() === 'result'" (click)="view.set('result')">Edited</button>
-            <button type="button" [class.active]="view() === 'original'" (click)="view.set('original')">Original</button>
+            <button type="button" [class.active]="view() === 'result'" (click)="view.set('result')">✂️ Edited</button>
+            <button type="button" [class.active]="view() === 'original'" (click)="view.set('original')">🎬 Original</button>
           </div>
         }
         <app-video-player [src]="url" (durationChange)="onMeta($event)" />
       } @else {
-        <p class="empty">The video plays here</p>
+        <p class="empty">📺 The video plays here</p>
       }
     </section>
   `,

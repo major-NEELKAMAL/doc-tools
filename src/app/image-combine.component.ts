@@ -43,8 +43,9 @@ interface Item {
       >
         <input type="file" accept="image/jpeg,image/png,image/webp" multiple (change)="onFileInput($event)" hidden />
         @if (items().length) {
-          <strong>+ Add more images</strong>
+          <strong>➕ Add more images</strong>
         } @else {
+          <span class="drop-icon" aria-hidden="true">🖼️</span>
           <strong>Click to choose images</strong>
           <span>or drag &amp; drop them here</span>
           <small>JPG, PNG or WEBP — pick as many as you need</small>
@@ -53,7 +54,7 @@ interface Item {
 
       @if (items().length) {
         <p class="step">
-          {{ mode() === 'combine' ? 'Top to bottom' : 'Page order' }} — drag to reorder or use the arrows.
+          ↕️ {{ mode() === 'combine' ? 'Top to bottom' : 'Page order' }} — drag to reorder or use the arrows.
         </p>
         <ol class="items">
           @for (item of items(); track item.id; let i = $index, first = $first, last = $last) {
@@ -74,34 +75,34 @@ interface Item {
             </li>
           }
         </ol>
-        <button type="button" class="link" (click)="clear()">Remove all</button>
+        <button type="button" class="link" (click)="clear()">🗑️ Remove all</button>
 
         @if (mode() === 'combine') {
           <div class="field">
-            <span>Save as</span>
+            <span>💾 Save as</span>
             <div class="tabs">
-              <button type="button" [class.active]="output === 'image'" (click)="output = 'image'; changed()">Image</button>
-              <button type="button" [class.active]="output === 'pdf'" (click)="output = 'pdf'; changed()">PDF</button>
+              <button type="button" [class.active]="output === 'image'" (click)="output = 'image'; changed()">🖼️ Image</button>
+              <button type="button" [class.active]="output === 'pdf'" (click)="output = 'pdf'; changed()">📄 PDF</button>
             </div>
           </div>
           <label class="check">
             <input type="checkbox" [(ngModel)]="sameWidth" (ngModelChange)="changed()" />
-            Make all images the same width
+            📏 Make all images the same width
           </label>
           <label class="field">
-            <span>Space between images <em>{{ gap }} px</em></span>
+            <span>↕️ Space between images <em>{{ gap }} px</em></span>
             <input type="range" min="0" max="80" step="2" [(ngModel)]="gap" (ngModelChange)="changed()" />
           </label>
         }
 
         @if (mode() === 'pdf' || output === 'pdf') {
           <div class="field">
-            <span>Page size</span>
+            <span>📄 Page size</span>
             <div class="tabs">
               <button type="button" [class.active]="pageSize === 'fit'" (click)="pageSize = 'fit'; changed()">
-                Fit to image
+                🖼️ Fit to image
               </button>
-              <button type="button" [class.active]="pageSize === 'a4'" (click)="pageSize = 'a4'; changed()">A4</button>
+              <button type="button" [class.active]="pageSize === 'a4'" (click)="pageSize = 'a4'; changed()">📃 A4</button>
             </div>
           </div>
         }
@@ -113,18 +114,18 @@ interface Item {
 
       @if (items().length) {
         <a class="download" [class.disabled]="!result() || busy()" [attr.href]="result()?.url" [attr.download]="result()?.name">
-          {{ busy() ? 'Working…' : 'Download' }}
+          {{ busy() ? '⏳ Working…' : '⬇️ Download' }}
         </a>
         @if (result(); as r) {
           <small class="hint">{{ r.name }}</small>
           <div class="forward">
-            <span>Use this result in</span>
+            <span>➡️ Use this result in</span>
             <div class="chips">
               @if (!r.pdfUrl) {
-                <button type="button" class="secondary" [disabled]="busy()" (click)="sendTo('crop')">Crop →</button>
-                <button type="button" class="secondary" [disabled]="busy()" (click)="sendTo('resize')">Resize →</button>
+                <button type="button" class="secondary" [disabled]="busy()" (click)="sendTo('crop')">✂️ Crop →</button>
+                <button type="button" class="secondary" [disabled]="busy()" (click)="sendTo('resize')">📉 Resize →</button>
               }
-              <button type="button" class="secondary" [disabled]="busy()" (click)="sendTo('watermark')">Watermark →</button>
+              <button type="button" class="secondary" [disabled]="busy()" (click)="sendTo('watermark')">💧 Watermark →</button>
             </div>
           </div>
         }
@@ -139,7 +140,7 @@ interface Item {
           <img [src]="r.url" alt="Combined preview" />
         }
       } @else {
-        <p class="empty">{{ busy() ? 'Working…' : 'The preview shows up here' }}</p>
+        <p class="empty">{{ busy() ? '⏳ Working…' : '👀 The preview shows up here' }}</p>
       }
     </section>
   `,

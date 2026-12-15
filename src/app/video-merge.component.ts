@@ -54,8 +54,9 @@ interface UploadState {
       >
         <input type="file" [accept]="accept" multiple (change)="onFileInput($event)" hidden />
         @if (items().length) {
-          <strong>+ Add more videos</strong>
+          <strong>➕ Add more videos</strong>
         } @else {
+          <span class="drop-icon" aria-hidden="true">🎞️</span>
           <strong>Click to choose videos</strong>
           <span>or drag &amp; drop them here</span>
           <small>MP4, WEBM, MOV or MKV, up to 1 GB each — pick two or more</small>
@@ -63,7 +64,7 @@ interface UploadState {
       </label>
 
       @if (items().length) {
-        <p class="step">Play order — drag to reorder, click a name to play it.</p>
+        <p class="step">↕️ Play order — drag to reorder, click a name to play it.</p>
         <ol class="items">
           @for (item of items(); track item.id; let i = $index, first = $first, last = $last) {
             <li
@@ -78,9 +79,9 @@ interface UploadState {
             >
               <div class="item-main">
                 <button type="button" class="name" [title]="item.name" (click)="play(item.id)">
-                  {{ i + 1 }}. {{ item.name }}
+                  ▶️ {{ i + 1 }}. {{ item.name }}
                   @if (item.job) {
-                    <em>(edited)</em>
+                    <em>(✂️ edited)</em>
                   }
                 </button>
                 @if (uploads()[item.id]; as u) {
@@ -97,9 +98,9 @@ interface UploadState {
             </li>
           }
         </ol>
-        <button type="button" class="link" [disabled]="busy()" (click)="clear()">Remove all</button>
+        <button type="button" class="link" [disabled]="busy()" (click)="clear()">🗑️ Remove all</button>
         <small class="total" [class.over]="overCap()">
-          Total {{ fsize(totalBytes()) }} of {{ fsize(maxBytes) }} max
+          📦 Total {{ fsize(totalBytes()) }} of {{ fsize(maxBytes) }} max
           @if (overCap()) {
             — remove or crop a video to merge
           }
@@ -113,16 +114,16 @@ interface UploadState {
 
       @if (items().length) {
         @if (phase() !== 'idle') {
-          <p class="step">{{ phase() === 'uploading' ? 'Waiting for the uploads to finish…' : 'Merging on the server…' }}</p>
+          <p class="step">{{ phase() === 'uploading' ? '⏫ Waiting for the uploads to finish…' : '⚙️ Merging on the server…' }}</p>
           <progress [value]="phase() === 'uploading' ? uploadTotal() : progress()" max="1"></progress>
-          <button type="button" class="secondary" (click)="cancel()">Cancel</button>
+          <button type="button" class="secondary" (click)="cancel()">⛔ Cancel</button>
         } @else {
           <button type="button" class="primary" [disabled]="items().length < 2 || overCap()" (click)="merge()">
-            Merge videos
+            🎞️ Merge videos
           </button>
         }
         @if (result(); as r) {
-          <a class="download" [attr.href]="r.downloadUrl">Download merged video</a>
+          <a class="download" [attr.href]="r.downloadUrl">⬇️ Download merged video</a>
           <small class="hint">{{ r.name }} · {{ fsize(r.size) }}</small>
         }
       }
@@ -131,14 +132,14 @@ interface UploadState {
     <section class="panel preview video-preview">
       @if (result()) {
         <div class="tabs">
-          <button type="button" [class.active]="showResult()" (click)="showResult.set(true)">Merged</button>
-          <button type="button" [class.active]="!showResult()" (click)="showResult.set(false)">Selected clip</button>
+          <button type="button" [class.active]="showResult()" (click)="showResult.set(true)">🎞️ Merged</button>
+          <button type="button" [class.active]="!showResult()" (click)="showResult.set(false)">🎬 Selected clip</button>
         </div>
       }
       @if (playingUrl(); as url) {
         <app-video-player [src]="url" />
       } @else {
-        <p class="empty">The video plays here</p>
+        <p class="empty">📺 The video plays here</p>
       }
     </section>
   `,

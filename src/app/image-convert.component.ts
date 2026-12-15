@@ -37,8 +37,9 @@ interface Item {
       >
         <input type="file" accept="image/*,.heic,.ico,.svg" multiple (change)="onFileInput($event)" hidden />
         @if (items().length) {
-          <strong>+ Add more images</strong>
+          <strong>➕ Add more images</strong>
         } @else {
+          <span class="drop-icon" aria-hidden="true">🖼️</span>
           <strong>Click to choose images</strong>
           <span>or drag &amp; drop them here</span>
           <small>JPG, JPEG, PNG, WEBP, GIF, BMP, AVIF, SVG or ICO — as many as you like</small>
@@ -46,7 +47,7 @@ interface Item {
       </label>
 
       <div class="field">
-        <span>Convert to</span>
+        <span>🔄 Convert to</span>
         <div class="chips">
           @for (f of formats; track f.id) {
             <button type="button" class="secondary" [class.active]="format === f.id" (click)="setFormat(f.id)">
@@ -58,19 +59,19 @@ interface Item {
 
       @if (info().lossy) {
         <label class="field">
-          <span>Quality <em>{{ quality }}%</em></span>
+          <span>✨ Quality <em>{{ quality }}%</em></span>
           <input type="range" min="10" max="100" [(ngModel)]="quality" (ngModelChange)="changed()" />
         </label>
       }
       @if (info().opaque) {
         <label class="field color">
-          <span>Background for transparent areas</span>
+          <span>🎨 Background for transparent areas</span>
           <input type="color" [(ngModel)]="background" (ngModelChange)="changed()" />
         </label>
       }
       @if (format === 'ico') {
         <label class="field">
-          <span>Icon size</span>
+          <span>📏 Icon size</span>
           <select [(ngModel)]="icoSize" (ngModelChange)="changed()">
             @for (s of icoSizes; track s) {
               <option [ngValue]="s">{{ s }} × {{ s }} px</option>
@@ -92,7 +93,7 @@ interface Item {
                   } @else if (item.result) {
                     {{ formatBytes(item.file.size) }} → {{ formatBytes(item.result.blob.size) }}
                   } @else {
-                    Converting…
+                    ⏳ Converting…
                   }
                 </small>
               </span>
@@ -108,10 +109,10 @@ interface Item {
             </li>
           }
         </ol>
-        <button type="button" class="link" (click)="clear()">Remove all</button>
+        <button type="button" class="link" (click)="clear()">🗑️ Remove all</button>
 
         <button type="button" class="primary" [disabled]="busy() || !readyCount()" (click)="downloadAll()">
-          {{ busy() ? 'Converting…' : items().length > 1 ? 'Download all (' + readyCount() + ')' : 'Download ' + info().label }}
+          {{ busy() ? '⏳ Converting…' : items().length > 1 ? '⬇️ Download all (' + readyCount() + ')' : '⬇️ Download ' + info().label }}
         </button>
       }
 
@@ -125,10 +126,10 @@ interface Item {
         @if (item.result) {
           <img [src]="item.result.url" [alt]="item.result.name" />
         } @else {
-          <p class="empty">{{ item.error || 'Converting…' }}</p>
+          <p class="empty">{{ item.error || '⏳ Converting…' }}</p>
         }
       } @else {
-        <p class="empty">The converted image shows up here</p>
+        <p class="empty">👀 The converted image shows up here</p>
       }
     </section>
   `,

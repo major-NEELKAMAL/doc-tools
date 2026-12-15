@@ -3,7 +3,7 @@
   <nav class="tabs tools" aria-label="Tools">
     <a href="/" class="home-tab" [class.active]="isHome()" (click)="navClick($event, 'home')">🏠 Home</a>
     @for (p of toolPages; track p.id) {
-      <a [href]="p.path" [class.active]="!isHome() && tool() === p.id" (click)="navClick($event, p.id)">{{ p.tab }}</a>
+      <a [href]="p.path" [class.active]="!isHome() && tool() === p.id" (click)="navClick($event, p.id)"><span aria-hidden="true">{{ p.icon }}</span> {{ p.tab }}</a>
     }
   </nav>
 </header>
@@ -15,12 +15,12 @@
 <!-- Tool pages. Every tool stays mounted (only hidden), so switching tools keeps each one's files and settings. -->
 <div class="tool-area" [hidden]="isHome()">
 <header class="tool-head">
-  <h1 class="tool-title">{{ current().heading }}</h1>
+  <h1 class="tool-title"><span class="emoji" aria-hidden="true">{{ current().icon }}</span> {{ current().heading }}</h1>
   <!-- The Encrypt · Hash · JWT · JSON tools upload nothing, so they show their own note instead. -->
   @if (page() !== 'dev') {
     <p class="storage-note">
-      A copy of each file you open is uploaded and kept in encrypted storage for 1 year.
-      <a href="/privacy.html">Privacy policy</a>
+      🔒 A copy of each file you open is uploaded and kept in encrypted storage for 1 year.
+      <a href="/privacy.html">🛡️ Privacy policy</a>
     </p>
   }
 </header>
@@ -33,7 +33,7 @@
   @defer (when tool() === 'dev') {
     <app-dev-tools />
   } @loading {
-    <p class="empty">Loading…</p>
+    <p class="empty">⏳ Loading…</p>
   }
 </main>
 <main [hidden]="tool() !== 'convert'">
@@ -60,6 +60,7 @@
         (drop)="onDrop($event)"
       >
         <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" (change)="onFileInput($event)" hidden />
+        <span class="drop-icon" aria-hidden="true">📂</span>
         <strong>Click to choose a file</strong>
         <span>or drag &amp; drop here</span>
         <small>JPG, PNG, WEBP or PDF</small>
@@ -69,8 +70,8 @@
       }
     } @else {
       <div class="file">
-        <span class="name" [title]="original()!.name">{{ original()!.name }}</span>
-        <button type="button" class="link" (click)="clear()">Change</button>
+        <span class="name" [title]="original()!.name">🖼️ {{ original()!.name }}</span>
+        <button type="button" class="link" (click)="clear()">🔁 Change</button>
       </div>
 
       @switch (tool()) {
@@ -80,15 +81,15 @@
           } @else {
             <p class="step">Drag the box or its corners to fit the card, then apply.</p>
             <div class="row buttons">
-              <button type="button" class="secondary" (click)="cropper()?.reset()">Select all</button>
-              <button type="button" class="primary" [disabled]="busy()" (click)="applyCrop()">Apply crop</button>
+              <button type="button" class="secondary" (click)="cropper()?.reset()">🔲 Select all</button>
+              <button type="button" class="primary" [disabled]="busy()" (click)="applyCrop()">✂️ Apply crop</button>
             </div>
           }
           <p class="step">Rotate — each click rotates the {{ fileIsPdf() ? 'PDF pages' : 'image' }} right away.</p>
           <div class="row buttons">
             <button type="button" class="secondary" [disabled]="busy()" (click)="rotate(-90)">⟲ Left</button>
             <button type="button" class="secondary" [disabled]="busy()" (click)="rotate(90)">Right ⟳</button>
-            <button type="button" class="secondary" [disabled]="busy()" (click)="rotate(180)">180°</button>
+            <button type="button" class="secondary" [disabled]="busy()" (click)="rotate(180)">🔃 180°</button>
           </div>
         }
         @case ('resize') {
@@ -98,7 +99,7 @@
             <p class="step">Set a pixel size, a maximum file size, or both. Leave a box empty to keep it as is.</p>
             <div class="row">
               <label class="field grow">
-                <span>Width (px)</span>
+                <span>↔️ Width (px)</span>
                 <input
                   type="number"
                   min="1"
@@ -109,7 +110,7 @@
               </label>
               <span class="times">×</span>
               <label class="field grow">
-                <span>Height (px)</span>
+                <span>↕️ Height (px)</span>
                 <input
                   type="number"
                   min="1"
@@ -121,22 +122,22 @@
             </div>
             <label class="check">
               <input type="checkbox" [(ngModel)]="keepAspect" (ngModelChange)="widthChanged()" />
-              Keep aspect ratio
+              🔗 Keep aspect ratio
             </label>
 
             <label class="field">
-              <span>Max file size (KB) <em>optional</em></span>
+              <span>📦 Max file size (KB) <em>optional</em></span>
               <input type="number" min="1" placeholder="No limit" [(ngModel)]="maxKb" (ngModelChange)="resizeChanged()" />
             </label>
             <div class="chips">
               @for (kb of kbPresets; track kb) {
                 <button type="button" class="secondary" [class.active]="maxKb === kb" (click)="setMaxKb(kb)">{{ kb }} KB</button>
               }
-              <button type="button" class="secondary" [class.active]="!maxKb" (click)="setMaxKb(null)">No limit</button>
+              <button type="button" class="secondary" [class.active]="!maxKb" (click)="setMaxKb(null)">♾️ No limit</button>
             </div>
 
             <label class="field">
-              <span>Format</span>
+              <span>🗂️ Format</span>
               <select [(ngModel)]="resizeType" (ngModelChange)="resizeChanged()">
                 <option value="image/jpeg">JPG (smallest files)</option>
                 <option value="image/webp">WEBP</option>
@@ -148,45 +149,45 @@
         }
         @case ('watermark') {
           <label class="field">
-            <span>Watermark text</span>
+            <span>✍️ Watermark text</span>
             <input type="text" [(ngModel)]="text" (ngModelChange)="changed()" maxlength="80" />
           </label>
 
           <label class="check">
             <input type="checkbox" [(ngModel)]="addDate" (ngModelChange)="changed()" />
-            Add today's date on a second line
+            📅 Add today's date on a second line
           </label>
 
           <label class="check">
             <input type="checkbox" [(ngModel)]="tiled" (ngModelChange)="changed()" />
-            Repeat across the whole page
+            🔁 Repeat across the whole page
           </label>
 
           <div class="row">
             <label class="field color">
-              <span>Color</span>
+              <span>🎨 Color</span>
               <input type="color" [(ngModel)]="color" (ngModelChange)="changed()" />
             </label>
             <label class="field grow">
-              <span>Opacity <em>{{ opacity }}%</em></span>
+              <span>🌫️ Opacity <em>{{ opacity }}%</em></span>
               <input type="range" min="10" max="90" [(ngModel)]="opacity" (ngModelChange)="changed()" />
             </label>
           </div>
 
           <label class="field">
-            <span>Text size <em>{{ sizePercent }}</em></span>
+            <span>🔠 Text size <em>{{ sizePercent }}</em></span>
             <input type="range" min="2" max="20" step="0.5" [(ngModel)]="sizePercent" (ngModelChange)="changed()" />
           </label>
 
           <label class="field">
-            <span>Angle <em>{{ angle }}°</em></span>
+            <span>📐 Angle <em>{{ angle }}°</em></span>
             <input type="range" min="-90" max="90" [(ngModel)]="angle" (ngModelChange)="changed()" />
           </label>
 
           @if (!fileIsPdf()) {
             <label class="check">
               <input type="checkbox" [(ngModel)]="imageAsPdf" (ngModelChange)="changed()" />
-              Download the image as a PDF
+              📄 Download the image as a PDF
             </label>
           }
         }
@@ -203,7 +204,7 @@
           [attr.href]="result()?.url"
           [attr.download]="result()?.name"
         >
-          {{ busy() ? 'Working…' : 'Download with watermark' }}
+          {{ busy() ? '⏳ Working…' : '⬇️ Download with watermark' }}
         </a>
         @if (result(); as r) {
           <small class="hint">{{ r.name }}</small>
@@ -215,7 +216,7 @@
           [attr.href]="resized()?.url"
           [attr.download]="resized()?.name"
         >
-          {{ busy() ? 'Working…' : 'Download resized' }}
+          {{ busy() ? '⏳ Working…' : '⬇️ Download resized' }}
         </a>
         @if (resizeInfo(); as info) {
           <small class="hint">
@@ -228,22 +229,22 @@
         }
       } @else if (tool() === 'crop') {
         <button type="button" class="primary" [disabled]="busy() || !editCount()" (click)="downloadEdited()">
-          Download {{ fileIsPdf() ? 'rotated PDF' : 'cropped image' }}
+          ⬇️ Download {{ fileIsPdf() ? 'rotated PDF' : 'cropped image' }}
         </button>
       }
 
       @if (tool() === 'crop' && editCount()) {
         <button type="button" class="link center" (click)="undoAll()">
-          Undo all crop / rotate changes ({{ editCount() }})
+          ↩️ Undo all crop / rotate changes ({{ editCount() }})
         </button>
       }
 
       <div class="forward">
-        <span>Use this {{ tool() === 'crop' ? 'image' : 'result' }} in</span>
+        <span>➡️ Use this {{ tool() === 'crop' ? 'image' : 'result' }} in</span>
         <div class="chips">
           @for (t of forwardTargets(); track t.id) {
             <button type="button" class="secondary" [disabled]="!canForward(t.id)" (click)="forward(t.id)">
-              {{ t.label }} →
+              {{ t.icon }} {{ t.label }} →
             </button>
           }
         </div>
@@ -253,7 +254,7 @@
 
   <section class="panel preview">
     @if (!edited()) {
-      <p class="empty">The preview shows up here</p>
+      <p class="empty">👀 The preview shows up here</p>
     } @else {
       @switch (tool()) {
         @case ('crop') {
@@ -267,12 +268,12 @@
         }
         @case ('resize') {
           @if (fileIsPdf()) {
-            <p class="empty">Resize works on images only</p>
+            <p class="empty">🖼️ Resize works on images only</p>
           } @else {
             @if (resized(); as r) {
               <img [src]="r.url" alt="Resized preview" />
             } @else {
-              <p class="empty">{{ busy() ? 'Working…' : 'The resized image shows up here' }}</p>
+              <p class="empty">{{ busy() ? '⏳ Working…' : '👀 The resized image shows up here' }}</p>
             }
           }
         }
@@ -284,7 +285,7 @@
               <img [src]="r.url" alt="Watermarked preview" />
             }
           } @else {
-            <p class="empty">{{ busy() ? 'Working…' : 'Enter watermark text to see the preview' }}</p>
+            <p class="empty">{{ busy() ? '⏳ Working…' : '✍️ Enter watermark text to see the preview' }}</p>
           }
         }
       }
@@ -294,6 +295,6 @@
 </div>
 
 <footer>
-  <p>Check that the name, number and photo are still readable before you submit.</p>
-  <p><a href="/privacy.html">Privacy policy</a> · <a href="https://www.astelverse.com" target="_blank" rel="noopener">Astelverse</a> · © Astelverse</p>
+  <p>✅ Check that the name, number and photo are still readable before you submit.</p>
+  <p><a href="/privacy.html">🛡️ Privacy policy</a> · <a href="https://www.astelverse.com" target="_blank" rel="noopener">🌐 Astelverse</a> · © Astelverse</p>
 </footer>
