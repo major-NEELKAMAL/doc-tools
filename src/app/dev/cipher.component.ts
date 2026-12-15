@@ -32,7 +32,7 @@ type KeySource = 'passphrase' | 'raw';
   imports: [FormsModule],
   template: `
     <section class="panel">
-      <div class="row wrap">
+      <div class="row">
         <label class="field grow">
           <span>🧮 Algorithm</span>
           <select [ngModel]="alg()" (ngModelChange)="setAlg($event)">
@@ -77,7 +77,7 @@ type KeySource = 'passphrase' | 'raw';
       @if (info(); as c) {
         <p [class]="c.legacy ? 'warn' : 'note'">{{ c.note }}</p>
         @if (source() === 'passphrase') {
-          <div class="row wrap">
+          <div class="row">
             <label class="field grow">
               <span>🔑 Passphrase</span>
               <input type="text" [(ngModel)]="passphrase" autocomplete="off" spellcheck="false" />
@@ -164,12 +164,6 @@ type KeySource = 'passphrase' | 'raw';
   styles: [
     DEV_STYLES,
     `
-      .row.wrap {
-        flex-wrap: wrap;
-      }
-      .row .field:not(.grow) {
-        min-width: 140px;
-      }
       .bar input {
         min-width: 0;
       }

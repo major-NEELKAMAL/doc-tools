@@ -15,6 +15,30 @@ export const DEV_STYLES = `
       grid-template-columns: minmax(0, 1fr);
     }
   }
+  /* Option rows wrap onto more lines instead of squeezing their fields; a
+     .grow field (e.g. Algorithm) takes a whole line on a phone. */
+  .row {
+    flex-wrap: wrap;
+  }
+  .row > .field {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+  .row > .field.grow {
+    flex: 3 1 240px;
+  }
+  .row > .check {
+    padding-bottom: 9px;
+  }
+  /* A heading in a button bar keeps its width; the buttons wrap below it. */
+  .bar > h3,
+  .bar > h3.grow {
+    flex: 1 0 auto;
+  }
+  /* Tab buttons (Text | File, Tree | Formatted) stay on one line. */
+  .tabs button {
+    white-space: nowrap;
+  }
   .panel {
     display: flex;
     flex-direction: column;
@@ -83,7 +107,7 @@ export const DEV_STYLES = `
     background: #f1f3f5;
     padding: 1px 4px;
     border-radius: 4px;
-    word-break: break-all;
+    overflow-wrap: anywhere;
   }
   table.kv {
     width: 100%;
@@ -102,7 +126,33 @@ export const DEV_STYLES = `
   }
   table.kv td.val {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    word-break: break-all;
+    overflow-wrap: anywhere;
+  }
+  /* Phones: each row becomes name + Copy on one line, the value full width below. */
+  @media (max-width: 600px) {
+    table.kv,
+    table.kv tbody {
+      display: block;
+    }
+    table.kv tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 2px 8px;
+      padding: 8px 0;
+      border-top: 1px solid #eef0f2;
+    }
+    table.kv td {
+      padding: 0;
+      border: 0;
+    }
+    table.kv td:first-child {
+      width: auto;
+    }
+    table.kv td.val {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
   }
 `;
 

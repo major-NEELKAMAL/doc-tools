@@ -72,6 +72,8 @@ export class AppComponent implements OnDestroy {
   /** The page the URL shows: the home page or one tool. */
   readonly page = signal<PageId>('home');
   readonly isHome = computed(() => this.page() === 'home');
+  /** Pages about images (and home), where the footer tip on readable ID photos applies. */
+  readonly isImagePage = computed(() => !['dev', 'text', 'video-crop', 'video-merge'].includes(this.page()));
   readonly current = computed(() => pageInfo(this.page()));
   readonly toolPages = PAGES.filter((p) => p.id !== 'home');
   readonly combineMode = signal<CombineMode>('combine');
