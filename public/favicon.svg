@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2563eb"/><path d="M20 8v36h36M8 20h36v36" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="square"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="0.55" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded tile -->
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <!-- Picture: white frame with sun and mountains -->
+  <rect x="9" y="13" width="40" height="32" rx="5" fill="#fff"/>
+  <circle cx="20" cy="23" r="4" fill="#fbbf24"/>
+  <path d="M13 41l10-11 6 6 6-8 10 13z" fill="#8b5cf6"/>
+  <path d="M13 41l10-11 7 7-4 4z" fill="#6366f1"/>
+  <!-- Video play badge -->
+  <circle cx="46" cy="46" r="12" fill="#db2777" stroke="#fff" stroke-width="3"/>
+  <path d="M42.5 40.5v11l9-5.5z" fill="#fff"/>
+</svg>

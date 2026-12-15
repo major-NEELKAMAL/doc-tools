@@ -413,33 +413,6 @@ main.wide {
   line-height: 1.5;
 }
 
-/* Site header with Home and the tool tabs, on every page; stays at the top while scrolling. */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  margin: -24px -20px 0;
-  padding: 10px 20px;
-  background: rgb(238 241 244 / 92%);
-  backdrop-filter: blur(6px);
-}
-
-.site-header .tabs {
-  flex-wrap: wrap;
-  background: #fff;
-  border: 1px solid #e3e6ea;
-}
-
-.site-header .tabs {
-  justify-content: center;
-}
-
-.site-header .tabs a {
-  flex: 0 1 auto;
-  padding: 8px 12px;
-  white-space: nowrap;
-}
-
 .tool-head .storage-note {
   text-align: left;
 }
@@ -550,7 +523,7 @@ button:disabled {
   margin: auto;
 }
 
-/* Phones: 16px gutters, tighter panels, two-column tool tabs. Last, so it wins over .tabs. */
+/* Phones: 16px gutters, tighter panels, two-column tab rows. Last, so it wins over .tabs. */
 @media (max-width: 600px) {
   app-root {
     padding: 16px;
@@ -568,15 +541,6 @@ button:disabled {
   }
   .tools button,
   .tools a {
-    white-space: normal;
-  }
-  /* On phones the header scrolls away with the page instead of covering it. */
-  .site-header {
-    position: static;
-    margin: -16px -16px 0;
-    padding: 8px 16px;
-  }
-  .site-header .tabs a {
     white-space: normal;
   }
 }
@@ -645,34 +609,6 @@ a.card {
 html,
 body {
   background: linear-gradient(160deg, #eef2ff 0%, #f5f3ff 45%, #fdf2f8 100%) fixed;
-}
-
-/* Nav bar: gradient background, white text, white pill for the open page. */
-.site-header {
-  background: transparent;
-  backdrop-filter: none;
-}
-
-.site-header .tabs {
-  background: var(--brand-gradient);
-  border: 0;
-  box-shadow: 0 8px 24px rgb(124 58 237 / 25%);
-}
-
-.site-header .tabs a {
-  color: rgb(255 255 255 / 92%);
-  transition: background 0.15s;
-}
-
-.site-header .tabs a:hover {
-  background: rgb(255 255 255 / 18%);
-  color: #fff;
-}
-
-.site-header .tabs a.active {
-  background: #fff;
-  color: var(--brand-2);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
 }
 
 /* Other tab rows (e.g. the dev tool sections) get a light tint. */
@@ -981,13 +917,6 @@ button:disabled,
   padding-right: 14px;
 }
 
-/* The nav bar keeps its own hover: white text on a lighter box over the
-   gradient (the light-tab hover above would make the text violet on violet). */
-.site-header .tabs a:not(.active):hover {
-  background: rgb(255 255 255 / 22%);
-  color: #fff;
-}
-
 /* Icons */
 .drop .drop-icon {
   font-size: 2rem;
@@ -1004,4 +933,188 @@ button:disabled,
 p.error::before,
 .warn::before {
   content: '⚠️ ';
+}
+
+/* ---------- Top navigation bar ----------
+   Logo on the left, tool links on the right. Links that do not fit move into
+   the hamburger menu (see nav-bar.component.ts); on phones all of them do. */
+app-nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: -24px -20px 0;
+  padding: 10px 20px;
+}
+
+.nav-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 14px;
+  background: var(--brand-gradient);
+  box-shadow: 0 8px 24px rgb(124 58 237 / 25%);
+  box-sizing: border-box;
+}
+
+.nav-logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-logo img {
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 80%), 0 4px 10px rgb(0 0 0 / 15%);
+}
+
+.nav-name {
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+
+.nav-name span {
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.nav-links a,
+.nav-menu a,
+.nav-measure a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav-links a {
+  color: rgb(255 255 255 / 92%);
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-links a:hover {
+  background: rgb(255 255 255 / 22%);
+  color: #fff;
+}
+
+.nav-links a.active {
+  background: #fff;
+  color: var(--brand-2);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+}
+
+/* Off-screen copy of the links, only used to measure their widths. */
+.nav-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  visibility: hidden;
+  pointer-events: none;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Hamburger button: three bars that turn into an X when open. */
+.nav-burger {
+  display: grid;
+  flex: none;
+  place-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 15%);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.nav-burger:hover,
+.nav-burger.open {
+  background: rgb(255 255 255 / 28%);
+}
+
+.nav-burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.nav-burger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-burger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-burger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* The menu with the links that did not fit. */
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  gap: 2px;
+  min-width: 240px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid #e3e6ea;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(31 41 55 / 18%);
+}
+
+.nav-menu a {
+  color: #374151;
+}
+
+.nav-menu a:hover {
+  background: rgb(124 58 237 / 10%);
+  color: var(--brand-2);
+}
+
+.nav-menu a.active {
+  background: var(--brand-gradient);
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  app-nav-bar {
+    margin: -16px -16px 0;
+    padding: 8px 12px;
+  }
+  .nav-menu {
+    left: 0;
+    min-width: 0;
+  }
 }

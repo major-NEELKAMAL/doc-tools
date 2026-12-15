@@ -12,6 +12,7 @@ import { baseName, downloadType, exportImage, isPdf, rotateFile } from './image-
 import { Preview, replacePreview } from './preview';
 import { ResizeResult, ResizeType, imageSize, resizeImage } from './resize';
 import { LandingComponent } from './landing.component';
+import { NavBarComponent } from './nav-bar.component';
 import { TextCompareComponent } from './text-compare.component';
 import { VideoResult } from './video-api';
 import { VideoMergeComponent } from './video-merge.component';
@@ -35,7 +36,7 @@ const FORWARD_TARGETS: { id: ImageTool | CombineMode; label: string; icon: strin
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [DevToolsComponent, FormsModule, ImageCombineComponent, ImageConvertComponent, ImageCropperComponent, LandingComponent, TextCompareComponent, VideoMergeComponent, VideoTrimComponent],
+  imports: [DevToolsComponent, FormsModule, ImageCombineComponent, ImageConvertComponent, ImageCropperComponent, LandingComponent, NavBarComponent, TextCompareComponent, VideoMergeComponent, VideoTrimComponent],
   templateUrl: './app.component.html',
 })
 export class AppComponent implements OnDestroy {

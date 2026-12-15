@@ -1,12 +1,5 @@
-<!-- Site header on every page: Home plus a tab for each tool, each with its own URL. -->
-<header class="site-header">
-  <nav class="tabs tools" aria-label="Tools">
-    <a href="/" class="home-tab" [class.active]="isHome()" (click)="navClick($event, 'home')">🏠 Home</a>
-    @for (p of toolPages; track p.id) {
-      <a [href]="p.path" [class.active]="!isHome() && tool() === p.id" (click)="navClick($event, p.id)"><span aria-hidden="true">{{ p.icon }}</span> {{ p.tab }}</a>
-    }
-  </nav>
-</header>
+<!-- Site header on every page: the logo (home) and a link to each tool; links that do not fit go into the hamburger menu. -->
+<app-nav-bar [pages]="toolPages" [active]="isHome() ? 'home' : tool()" (go)="navigate($event)" />
 
 @if (isHome()) {
   <app-landing (open)="navigate($event)" />
