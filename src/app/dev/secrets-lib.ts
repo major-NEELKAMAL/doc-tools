@@ -438,3 +438,36 @@ export function findEncrypted(text: string, o: MarkerOptions): Found[] {
 export function wholeFile(text: string): Found {
   return { id: 0, line: -1, start: 0, end: text.length, prefix: '', suffix: '', cipher: text.replace(/\s+/g, ''), guess: false };
 }
+
+// ---------- Choosing what to encrypt in a line ----------
+
+export interface LineParts {
+  /** Text kept before the value, e.g. "password=" or `String pwd = "`. */
+  head: string;
+  value: string;
+  /** Text kept after the value, e.g. `";`. */
+  tail: string;
+}
+
+/**
+ * Splits a line into what stays and the value to encrypt: the part after the
+ * first "=" or ":" (inside quotes when it is quoted), or the whole line when
+ * there is no key. Null for empty lines and comments.
+ */
+export function splitLine(line: string): LineParts | null {
+  const trimmed = line.trim();
+  if (!trimmed || /^(#|\/\/|\/\*|\*|;|--|<!--)/.test(trimmed)) return null;
+  const sep = /^(\s*[^=:\s"'][^=:]*?\s*(?:=|:(?!\/\/))\s*)(.*)$/.exec(line);
+  if (!sep) {
+    const lead = line.length - line.trimStart().length;
+    return { head: line.slice(0, lead), value: trimmed, tail: line.slice(lead + trimmed.length) };
+  }
+  const [, head, rest] = sep;
+  const quoted = /^(.*?)(["'])(.*?)\2(\s*[;,)]*\s*(?:(?:#|\/\/).*)?)$/.exec(rest);
+  if (quoted && !quoted[1].includes(quoted[2])) {
+    const value = quoted[3];
+    return value ? { head: head + quoted[1] + quoted[2], value, tail: quoted[2] + quoted[4] } : null;
+  }
+  const value = rest.replace(/\s*[;,]?\s*$/, '');
+  return value ? { head, value, tail: rest.slice(value.length) } : null;
+}
