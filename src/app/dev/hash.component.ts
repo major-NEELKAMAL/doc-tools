@@ -152,7 +152,7 @@ type HashOut = 'hex' | 'HEX' | 'base64';
       }
       .drop span {
         font-size: 0.85rem;
-        color: #5b6470;
+        color: #6b5c44;
       }
     `,
   ],

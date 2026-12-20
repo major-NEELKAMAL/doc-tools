@@ -78,7 +78,7 @@ type Handle = 'move' | 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw';
       height: 14px;
       margin: -8px 0 0 -8px;
       background: #fff;
-      border: 1px solid #2563eb;
+      border: 1px solid #2c6e63;
       border-radius: 3px;
     }
     .nw { left: 0; top: 0; cursor: nwse-resize; }

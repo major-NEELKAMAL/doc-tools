@@ -97,8 +97,8 @@ import { formatTime } from './video-api';
     }
     .bar {
       padding: 6px 10px 8px;
-      background: #111827;
-      color: #e5e7eb;
+      background: #2a2116;
+      color: #efe5cc;
     }
     .seek {
       width: 100%;
@@ -116,7 +116,7 @@ import { formatTime } from './video-api';
       height: 30px;
       border: 0;
       border-radius: 6px;
-      background: #1f2937;
+      background: #33291c;
       color: inherit;
       font: inherit;
       font-size: 0.9rem;
@@ -124,7 +124,7 @@ import { formatTime } from './video-api';
     }
     button:hover,
     select:hover {
-      background: #374151;
+      background: #4a3d2a;
     }
     .play {
       min-width: 40px;

@@ -56,13 +56,13 @@ type Section = 'cipher' | 'secrets' | 'keys' | 'hash' | 'jwt' | 'json' | 'encode
       align-items: center;
       gap: 8px 14px;
       padding: 14px 16px;
-      border: 1px solid #e3e6ea;
+      border: 1px solid #eadfc4;
       border-radius: 12px;
       background: #fff;
     }
     .picker label {
       font-weight: 700;
-      color: #374151;
+      color: #4a3d2a;
       white-space: nowrap;
     }
     .select-wrap {
@@ -92,26 +92,26 @@ type Section = 'cipher' | 'secrets' | 'keys' | 'hash' | 'jwt' | 'json' | 'encode
       font-weight: 700;
       cursor: pointer;
       appearance: none;
-      box-shadow: 0 4px 14px rgb(124 58 237 / 25%);
+      box-shadow: 0 4px 14px rgb(58 125 107 / 25%);
       transition: filter 0.15s, box-shadow 0.15s;
     }
     .picker select:hover {
       filter: brightness(1.08);
-      box-shadow: 0 6px 18px rgb(124 58 237 / 35%);
+      box-shadow: 0 6px 18px rgb(58 125 107 / 35%);
     }
     .picker select:focus-visible {
-      outline: 3px solid #c4b5fd;
+      outline: 3px solid #a9c9b5;
       outline-offset: 2px;
     }
     /* The open list uses the system colours, so keep the options readable. */
     .picker option {
-      color: #1f2937;
+      color: #33291c;
       background: #fff;
     }
     .about {
       margin: 0;
       font-size: 0.85rem;
-      color: #5b6470;
+      color: #6b5c44;
     }
     /* Narrower screens: label, dropdown and description stack, full width. */
     @media (max-width: 900px) {
@@ -123,7 +123,7 @@ type Section = 'cipher' | 'secrets' | 'keys' | 'hash' | 'jwt' | 'json' | 'encode
       grid-column: 1 / -1;
       margin: 0;
       padding-top: 10px;
-      border-top: 1px solid #eef0f2;
+      border-top: 1px solid #f5ecd7;
       font-size: 0.85rem;
       color: #067647;
     }

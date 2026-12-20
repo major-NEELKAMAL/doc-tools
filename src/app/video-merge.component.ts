@@ -163,15 +163,15 @@ interface UploadState {
       align-items: center;
       gap: 8px;
       padding: 6px;
-      background: #f4f6f8;
+      background: #faf4e6;
       border: 1px solid transparent;
       border-radius: 8px;
       cursor: grab;
     }
     .items li.drag-over,
     .items li.playing {
-      border-color: #2563eb;
-      background: #f3f7ff;
+      border-color: #2c6e63;
+      background: #f0f6f0;
     }
     .item-main {
       flex: 1;
@@ -201,14 +201,14 @@ interface UploadState {
       color: inherit;
     }
     .items .name em {
-      color: #2563eb;
+      color: #2c6e63;
       font-style: normal;
     }
     .icon {
       width: 28px;
       height: 28px;
       flex: none;
-      border: 1px solid #cfd5dc;
+      border: 1px solid #dccca6;
       border-radius: 6px;
       background: #fff;
       cursor: pointer;
@@ -217,7 +217,7 @@ interface UploadState {
     }
     .note,
     .total {
-      color: #6b7280;
+      color: #7a6a50;
     }
     .total.over {
       color: #b91c1c;

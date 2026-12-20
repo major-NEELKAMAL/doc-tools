@@ -187,8 +187,8 @@ interface Decoded {
         margin: 0;
         padding: 10px;
         border-radius: 8px;
-        background: #f8fafc;
-        border: 1px solid #e3e6ea;
+        background: #fcf8ee;
+        border: 1px solid #eadfc4;
         font-size: 0.8rem;
         overflow: auto;
         max-height: 320px;

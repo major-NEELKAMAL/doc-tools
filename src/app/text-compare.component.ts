@@ -95,7 +95,7 @@ type Side = 'left' | 'right';
     textarea {
       min-height: 280px;
       padding: 10px;
-      border: 1px solid #cfd5dc;
+      border: 1px solid #dccca6;
       border-radius: 8px;
       font: 0.85rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       white-space: pre;

@@ -53,7 +53,7 @@ export const DEV_STYLES = `
     width: 100%;
     box-sizing: border-box;
     padding: 9px 10px;
-    border: 1px solid #cfd5dc;
+    border: 1px solid #dccca6;
     border-radius: 8px;
     font: 0.85rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
@@ -65,7 +65,7 @@ export const DEV_STYLES = `
     min-height: 260px;
   }
   textarea[readonly] {
-    background: #f8fafc;
+    background: #fcf8ee;
   }
   .bar {
     display: flex;
@@ -99,12 +99,12 @@ export const DEV_STYLES = `
   .note {
     margin: 0;
     font-size: 0.85rem;
-    color: #5b6470;
+    color: #6b5c44;
   }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.85em;
-    background: #f1f3f5;
+    background: #f8f1df;
     padding: 1px 4px;
     border-radius: 4px;
     overflow-wrap: anywhere;
@@ -116,12 +116,12 @@ export const DEV_STYLES = `
   }
   table.kv td {
     padding: 6px 8px;
-    border-top: 1px solid #eef0f2;
+    border-top: 1px solid #f5ecd7;
     vertical-align: top;
   }
   table.kv td:first-child {
     white-space: nowrap;
-    color: #5b6470;
+    color: #6b5c44;
     width: 1%;
   }
   table.kv td.val {
@@ -140,7 +140,7 @@ export const DEV_STYLES = `
       align-items: center;
       gap: 2px 8px;
       padding: 8px 0;
-      border-top: 1px solid #eef0f2;
+      border-top: 1px solid #f5ecd7;
     }
     table.kv td {
       padding: 0;

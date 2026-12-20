@@ -1,8 +1,8 @@
 html,
 body {
   margin: 0;
-  background: #eef1f4;
-  color: #1f2937;
+  background: #f7efdc;
+  color: #33291c;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
@@ -24,7 +24,7 @@ header h1 {
 
 .sub {
   margin: 6px 0 0;
-  color: #5b6470;
+  color: #6b5c44;
 }
 
 main {
@@ -49,7 +49,7 @@ main.wide {
 .panel {
   min-width: 0;
   background: #fff;
-  border: 1px solid #e3e6ea;
+  border: 1px solid #eadfc4;
   border-radius: 12px;
   padding: 18px;
 }
@@ -67,21 +67,21 @@ main.wide {
   align-items: center;
   gap: 4px;
   padding: 28px 12px;
-  border: 2px dashed #b9c0c9;
+  border: 2px dashed #cdb98f;
   border-radius: 10px;
   cursor: pointer;
   text-align: center;
-  color: #5b6470;
+  color: #6b5c44;
 }
 
 .drop.over,
 .drop:hover {
-  border-color: #2563eb;
-  background: #f3f7ff;
+  border-color: #2c6e63;
+  background: #f0f6f0;
 }
 
 .drop strong {
-  color: #1f2937;
+  color: #33291c;
 }
 
 .file {
@@ -90,7 +90,7 @@ main.wide {
   justify-content: space-between;
   gap: 10px;
   padding: 10px 12px;
-  background: #f4f6f8;
+  background: #faf4e6;
   border-radius: 8px;
 }
 
@@ -104,7 +104,7 @@ main.wide {
 .link {
   border: 0;
   background: none;
-  color: #2563eb;
+  color: #2c6e63;
   cursor: pointer;
   font: inherit;
   padding: 0;
@@ -122,12 +122,12 @@ main.wide {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 2px 8px;
-  color: #374151;
+  color: #4a3d2a;
 }
 
 .field em {
   font-style: normal;
-  color: #6b7280;
+  color: #7a6a50;
 }
 
 .field input[type='text'],
@@ -137,7 +137,7 @@ main.wide {
   width: 100%;
   box-sizing: border-box;
   padding: 9px 10px;
-  border: 1px solid #cfd5dc;
+  border: 1px solid #dccca6;
   border-radius: 8px;
   font: inherit;
 }
@@ -163,7 +163,7 @@ main.wide {
 
 .times {
   padding-bottom: 9px;
-  color: #6b7280;
+  color: #7a6a50;
 }
 
 .chips {
@@ -174,16 +174,16 @@ main.wide {
 }
 
 .chips .secondary.active {
-  border-color: #2563eb;
-  background: #f3f7ff;
-  color: #2563eb;
+  border-color: #2c6e63;
+  background: #f0f6f0;
+  color: #2c6e63;
 }
 
 .color input {
   width: 48px;
   height: 32px;
   padding: 0;
-  border: 1px solid #cfd5dc;
+  border: 1px solid #dccca6;
   border-radius: 6px;
   background: none;
 }
@@ -197,7 +197,7 @@ main.wide {
 .step {
   margin: 0;
   font-size: 0.9rem;
-  color: #374151;
+  color: #4a3d2a;
 }
 
 .buttons button {
@@ -206,7 +206,7 @@ main.wide {
 
 .secondary {
   padding: 8px 6px;
-  border: 1px solid #cfd5dc;
+  border: 1px solid #dccca6;
   border-radius: 8px;
   background: #fff;
   cursor: pointer;
@@ -215,7 +215,7 @@ main.wide {
 }
 
 .secondary:hover {
-  background: #f4f6f8;
+  background: #faf4e6;
 }
 
 .primary {
@@ -237,7 +237,7 @@ main.wide {
   display: block;
   padding: 12px;
   border-radius: 8px;
-  background: #2563eb;
+  background: #2c6e63;
   color: #fff;
   text-align: center;
   text-decoration: none;
@@ -245,13 +245,13 @@ main.wide {
 }
 
 .download.disabled {
-  background: #9db6ee;
+  background: #a9c9b5;
   pointer-events: none;
 }
 
 .hint {
   margin-top: -8px;
-  color: #6b7280;
+  color: #7a6a50;
   text-align: center;
   word-break: break-all;
 }
@@ -261,7 +261,7 @@ main.wide {
   align-items: center;
   justify-content: center;
   min-height: 420px;
-  background: #f4f6f8;
+  background: #faf4e6;
 }
 
 .preview img {
@@ -277,15 +277,15 @@ main.wide {
 }
 
 .empty {
-  color: #8a929c;
+  color: #a08a66;
 }
 
 /* Landing page */
 .hero {
   padding: 40px 28px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #eaf1ff, #f7f9ff 60%, #eef7f2);
-  border: 1px solid #dfe6f3;
+  background: linear-gradient(135deg, #f4f8ef, #fdf9f0 60%, #f8efdc);
+  border: 1px solid #eadfc4;
   text-align: center;
 }
 
@@ -299,7 +299,7 @@ main.wide {
 .lead {
   max-width: 720px;
   margin: 14px auto 0;
-  color: #4b5563;
+  color: #5c4d37;
   font-size: 1.05rem;
   line-height: 1.55;
 }
@@ -339,7 +339,7 @@ main.wide {
   align-items: flex-start;
   gap: 6px;
   padding: 18px;
-  border: 1px solid #e3e6ea;
+  border: 1px solid #eadfc4;
   border-radius: 12px;
   background: #fff;
   color: inherit;
@@ -350,8 +350,8 @@ main.wide {
 }
 
 .card:hover {
-  border-color: #2563eb;
-  box-shadow: 0 6px 18px rgb(37 99 235 / 12%);
+  border-color: #2c6e63;
+  box-shadow: 0 6px 18px rgb(58 125 107 / 12%);
   transform: translateY(-2px);
 }
 
@@ -366,13 +366,13 @@ main.wide {
 
 .card p {
   margin: 0;
-  color: #5b6470;
+  color: #6b5c44;
   font-size: 0.9rem;
   line-height: 1.45;
 }
 
 .card .go {
-  color: #2563eb;
+  color: #2c6e63;
   font-weight: 600;
   font-size: 0.9rem;
 }
@@ -392,14 +392,14 @@ main.wide {
 .steps ol {
   margin: 0;
   padding-left: 22px;
-  color: #374151;
+  color: #4a3d2a;
   line-height: 1.8;
 }
 
 .faq details {
   margin-bottom: 8px;
   padding: 12px 16px;
-  border: 1px solid #e3e6ea;
+  border: 1px solid #eadfc4;
   border-radius: 10px;
   background: #fff;
 }
@@ -411,7 +411,7 @@ main.wide {
 
 .faq details p {
   margin: 10px 0 0;
-  color: #4b5563;
+  color: #5c4d37;
   line-height: 1.5;
 }
 
@@ -435,7 +435,7 @@ main.wide {
 
 footer {
   text-align: center;
-  color: #6b7280;
+  color: #7a6a50;
   font-size: 0.85rem;
 }
 
@@ -447,7 +447,7 @@ footer a,
 .storage-note {
   margin: 10px 0 0;
   text-align: center;
-  color: #6b7280;
+  color: #7a6a50;
   font-size: 0.85rem;
 }
 
@@ -455,7 +455,7 @@ footer a,
   display: flex;
   padding: 4px;
   gap: 4px;
-  background: #eef1f4;
+  background: #f7efdc;
   border-radius: 10px;
 }
 
@@ -468,7 +468,7 @@ footer a,
   border: 0;
   border-radius: 7px;
   background: none;
-  color: #4b5563;
+  color: #5c4d37;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -477,7 +477,7 @@ footer a,
 .tabs button.active,
 .tabs a.active {
   background: #fff;
-  color: #2563eb;
+  color: #2c6e63;
   box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
 }
 
@@ -492,13 +492,13 @@ button:disabled {
   display: grid;
   gap: 10px;
   padding-top: 14px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #efe5cc;
 }
 
 .forward > span {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #4b5563;
+  color: #5c4d37;
 }
 
 .forward .chips {
@@ -561,14 +561,14 @@ button:disabled {
   padding: 14px 16px;
   border-radius: 12px;
   background: #fff;
-  border: 1px solid #e3e6ea;
+  border: 1px solid #eadfc4;
   font-size: 0.9rem;
-  color: #4b5563;
+  color: #5c4d37;
   line-height: 1.45;
 }
 
 .about strong {
-  color: #1f2937;
+  color: #33291c;
 }
 
 .cards-title {
@@ -584,7 +584,7 @@ a.card {
   flex: 1;
   margin: 4px 0 0;
   padding-left: 18px;
-  color: #374151;
+  color: #4a3d2a;
   font-size: 0.85rem;
   line-height: 1.5;
 }
@@ -594,28 +594,28 @@ a.card {
 }
 
 .card p.for strong {
-  color: #374151;
+  color: #4a3d2a;
 }
 
 /* ---------- Colour theme ----------
-   One gradient (blue → violet → pink) used for the nav bar, buttons and
+   One gradient (teal → sage) used for the nav bar, buttons and
    headings; each tool card gets its own accent colour. Kept last so it
    wins over the plain styles above. */
 :root {
-  --brand-1: #2563eb;
-  --brand-2: #7c3aed;
-  --brand-3: #db2777;
+  --brand-1: #2c6e63;
+  --brand-2: #3a7d6b;
+  --brand-3: #5e8c62;
   --brand-gradient: linear-gradient(90deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3));
 }
 
 html,
 body {
-  background: linear-gradient(160deg, #eef2ff 0%, #f5f3ff 45%, #fdf2f8 100%) fixed;
+  background: linear-gradient(160deg, #fdf8ec 0%, #f9f1df 50%, #f3ecd6 100%) fixed;
 }
 
 /* Other tab rows (e.g. the dev tool sections) get a light tint. */
 .tabs {
-  background: #ede9fe;
+  background: #e4efe6;
 }
 
 .tabs button.active,
@@ -627,26 +627,26 @@ body {
 .download,
 .primary {
   background: var(--brand-gradient);
-  box-shadow: 0 4px 14px rgb(124 58 237 / 25%);
+  box-shadow: 0 4px 14px rgb(58 125 107 / 25%);
   transition: filter 0.15s, box-shadow 0.15s;
 }
 
 .download:hover,
 .primary:hover {
   filter: brightness(1.08);
-  box-shadow: 0 6px 18px rgb(124 58 237 / 35%);
+  box-shadow: 0 6px 18px rgb(58 125 107 / 35%);
 }
 
 .download.disabled,
 .primary:disabled {
-  background: #c4b5fd;
+  background: #a9c9b5;
   box-shadow: none;
 }
 
 .secondary.active,
 .chips .secondary.active {
   border-color: var(--brand-2);
-  background: #f5f3ff;
+  background: #eef5ef;
   color: var(--brand-2);
 }
 
@@ -668,16 +668,16 @@ body {
 
 .hero {
   background:
-    radial-gradient(circle at 10% 20%, rgb(37 99 235 / 18%), transparent 45%),
-    radial-gradient(circle at 90% 10%, rgb(219 39 119 / 16%), transparent 45%),
-    radial-gradient(circle at 60% 100%, rgb(16 185 129 / 14%), transparent 50%),
+    radial-gradient(circle at 10% 20%, rgb(58 125 107 / 16%), transparent 45%),
+    radial-gradient(circle at 90% 10%, rgb(214 170 90 / 18%), transparent 45%),
+    radial-gradient(circle at 60% 100%, rgb(107 154 110 / 14%), transparent 50%),
     #fff;
-  border: 1px solid #e9e3fb;
+  border: 1px solid #eadfc4;
 }
 
 .panel {
-  border-color: #ebe7f7;
-  box-shadow: 0 2px 10px rgb(91 33 182 / 5%);
+  border-color: #efe5cc;
+  box-shadow: 0 2px 10px rgb(120 95 50 / 6%);
 }
 
 /* About boxes and tool cards: one accent colour each. */
@@ -689,25 +689,25 @@ body {
 
 .about div:nth-child(4n + 1),
 .cards .card:nth-child(6n + 1) {
-  --accent: #2563eb;
+  --accent: #2c6e63;
 }
 .about div:nth-child(4n + 2),
 .cards .card:nth-child(6n + 2) {
-  --accent: #7c3aed;
+  --accent: #5e8c62;
 }
 .about div:nth-child(4n + 3),
 .cards .card:nth-child(6n + 3) {
-  --accent: #db2777;
+  --accent: #c0714f;
 }
 .about div:nth-child(4n + 4),
 .cards .card:nth-child(6n + 4) {
-  --accent: #059669;
+  --accent: #b08a2e;
 }
 .cards .card:nth-child(6n + 5) {
-  --accent: #ea580c;
+  --accent: #9a6b4f;
 }
 .cards .card:nth-child(6n + 6) {
-  --accent: #0891b2;
+  --accent: #3d7c8c;
 }
 
 .card .icon {
@@ -735,18 +735,18 @@ body {
 
 /* Drop zones */
 .drop {
-  border-color: #c4b5fd;
-  background: #faf8ff;
+  border-color: #a9c9b5;
+  background: #f7faf5;
 }
 
 .drop.over,
 .drop:hover {
   border-color: var(--brand-2);
-  background: #f5f3ff;
+  background: #eef5ef;
 }
 
 .faq details {
-  border-left: 4px solid #c4b5fd;
+  border-left: 4px solid #a9c9b5;
 }
 
 footer {
@@ -781,17 +781,17 @@ footer {
 
 /* Outlined buttons (also the "Open file" / "Upload file" labels) */
 .secondary {
-  border-color: #d8d2ef;
+  border-color: #d3e3d6;
   border-radius: 8px;
-  color: #374151;
+  color: #4a3d2a;
   font-weight: 600;
 }
 
 .secondary:not(:disabled):hover {
   border-color: var(--brand-2);
-  background: #f5f3ff;
+  background: #eef5ef;
   color: var(--brand-2);
-  box-shadow: 0 3px 10px rgb(124 58 237 / 15%);
+  box-shadow: 0 3px 10px rgb(58 125 107 / 15%);
   transform: translateY(-1px);
 }
 
@@ -813,9 +813,9 @@ footer {
   align-items: center;
   gap: 4px;
   padding: 4px 12px;
-  border: 1px solid #ddd6fe;
+  border: 1px solid #cfe2d4;
   border-radius: 999px;
-  background: #f5f3ff;
+  background: #eef5ef;
   color: var(--brand-2);
   font-size: 0.85rem;
   font-weight: 600;
@@ -826,13 +826,13 @@ footer {
   border-color: var(--brand-2);
   background: var(--brand-2);
   color: #fff;
-  box-shadow: 0 3px 10px rgb(124 58 237 / 25%);
+  box-shadow: 0 3px 10px rgb(58 125 107 / 25%);
 }
 
 /* Square icon buttons (↑ ↓ ✕ ⬇ in file lists) */
 button.icon,
 a.icon {
-  border-color: #d8d2ef;
+  border-color: #d3e3d6;
   border-radius: 8px;
 }
 
@@ -851,7 +851,7 @@ footer a,
 .tool-head a {
   display: inline-block;
   padding: 2px 10px;
-  border: 1px solid #ddd6fe;
+  border: 1px solid #cfe2d4;
   border-radius: 999px;
   background: #fff;
   color: var(--brand-2);
@@ -871,14 +871,14 @@ footer a:hover,
 /* Tab hover inside light tab rows (the dev tool sections, combine "Save as" …) */
 .tabs button:not(.active):hover,
 .tabs a:not(.active):hover {
-  background: rgb(124 58 237 / 10%);
+  background: rgb(58 125 107 / 10%);
   color: var(--brand-2);
 }
 
 /* Rows you can click or drag in file lists */
 ol.items > li:hover {
-  border-color: #c4b5fd;
-  background: #faf8ff;
+  border-color: #a9c9b5;
+  background: #f7faf5;
 }
 
 /* FAQ questions */
@@ -889,7 +889,7 @@ ol.items > li:hover {
 }
 
 .faq details:hover {
-  border-color: #c4b5fd;
+  border-color: #a9c9b5;
 }
 
 .faq summary:hover {
@@ -957,7 +957,7 @@ app-nav-bar {
   padding: 6px 8px 6px 12px;
   border-radius: 14px;
   background: var(--brand-gradient);
-  box-shadow: 0 8px 24px rgb(124 58 237 / 25%);
+  box-shadow: 0 8px 24px rgb(58 125 107 / 25%);
   box-sizing: border-box;
 }
 
@@ -1090,18 +1090,18 @@ app-nav-bar {
   max-height: calc(100vh - 100px);
   overflow-y: auto;
   padding: 6px;
-  border: 1px solid #e3e6ea;
+  border: 1px solid #eadfc4;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 12px 32px rgb(31 41 55 / 18%);
+  box-shadow: 0 12px 32px rgb(74 61 42 / 18%);
 }
 
 .nav-menu a {
-  color: #374151;
+  color: #4a3d2a;
 }
 
 .nav-menu a:hover {
-  background: rgb(124 58 237 / 10%);
+  background: rgb(58 125 107 / 10%);
   color: var(--brand-2);
 }
 

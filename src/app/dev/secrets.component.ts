@@ -388,7 +388,7 @@ interface Result {
         flex-direction: column;
         gap: 4px;
         padding: 10px;
-        border: 1px solid #e3e6ea;
+        border: 1px solid #eadfc4;
         border-radius: 12px;
         background: #fff;
         overflow: auto;
@@ -403,20 +403,20 @@ interface Result {
         border: 1px solid transparent;
         border-radius: 10px;
         background: none;
-        color: #1f2937;
+        color: #33291c;
         font: inherit;
         text-align: left;
         cursor: pointer;
         box-shadow: none;
       }
       .step:hover:not(:disabled) {
-        background: #f5f3ff;
+        background: #eef5ef;
         filter: none;
         transform: none;
       }
       .step.active {
-        border-color: #c4b5fd;
-        background: #f5f3ff;
+        border-color: #a9c9b5;
+        background: #eef5ef;
       }
       .step:disabled {
         opacity: 0.45;
@@ -434,8 +434,8 @@ interface Result {
         top: -4px;
         width: 10px;
         height: 26px;
-        border-left: 2px solid #d8d2f5;
-        border-bottom: 2px solid #d8d2f5;
+        border-left: 2px solid #cfe2d4;
+        border-bottom: 2px solid #cfe2d4;
         border-bottom-left-radius: 6px;
       }
       .dot {
@@ -444,8 +444,8 @@ interface Result {
         border-radius: 50%;
         display: grid;
         place-items: center;
-        background: #eef0f2;
-        color: #5b6470;
+        background: #f5ecd7;
+        color: #6b5c44;
         font-weight: 700;
         font-size: 0.85rem;
       }
@@ -466,7 +466,7 @@ interface Result {
         font-size: 0.9rem;
       }
       .txt small {
-        color: #6b7280;
+        color: #7a6a50;
         font-size: 0.78rem;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -476,7 +476,7 @@ interface Result {
         display: flex;
         flex-direction: column;
         min-height: 0;
-        border: 1px solid #e3e6ea;
+        border: 1px solid #eadfc4;
         border-radius: 12px;
         background: #fff;
         overflow: hidden;
@@ -490,14 +490,14 @@ interface Result {
         padding: 12px 16px;
       }
       .stage-head {
-        border-bottom: 1px solid #eef0f2;
+        border-bottom: 1px solid #f5ecd7;
       }
       .stage-head h3 {
         flex: 1 0 auto;
       }
       .stage-foot {
-        border-top: 1px solid #eef0f2;
-        background: #fafbfc;
+        border-top: 1px solid #f5ecd7;
+        background: #fdf9f0;
       }
       .stage-foot .primary,
       .stage-foot .secondary,
@@ -547,7 +547,7 @@ interface Result {
       }
       .markers .lbl {
         font-weight: 600;
-        color: #374151;
+        color: #4a3d2a;
       }
       .inline {
         display: flex;
@@ -578,7 +578,7 @@ interface Result {
       table.vals th,
       table.vals td {
         padding: 6px 8px;
-        border-top: 1px solid #eef0f2;
+        border-top: 1px solid #f5ecd7;
         text-align: left;
         vertical-align: middle;
       }
@@ -586,7 +586,7 @@ interface Result {
         position: sticky;
         top: 0;
         background: #fff;
-        color: #5b6470;
+        color: #6b5c44;
         font-weight: 600;
         white-space: nowrap;
       }
@@ -597,7 +597,7 @@ interface Result {
         opacity: 0.5;
       }
       .num {
-        color: #8a94a3;
+        color: #a08a66;
         text-align: right;
         white-space: nowrap;
         width: 1%;
@@ -619,7 +619,7 @@ interface Result {
         font-size: 0.75rem;
       }
       .muted {
-        color: #8a94a3;
+        color: #a08a66;
       }
 
       /* Step ④: the file on the left, the new key on the right. */
@@ -648,9 +648,9 @@ interface Result {
         flex: 1;
         min-height: 0;
         overflow: auto;
-        border: 1px solid #e3e6ea;
+        border: 1px solid #eadfc4;
         border-radius: 8px;
-        background: #fbfcfd;
+        background: #fdfaf2;
       }
       .line {
         display: flex;
@@ -661,7 +661,7 @@ interface Result {
         font-size: 0.8rem;
       }
       .line:hover {
-        background: #f5f3ff;
+        background: #eef5ef;
       }
       .line.pick {
         background: #fff7e6;
@@ -693,7 +693,7 @@ interface Result {
       /* Comparison */
       .diff {
         overflow: auto;
-        border: 1px solid #e3e6ea;
+        border: 1px solid #eadfc4;
         border-radius: 8px;
       }
       .diff table {
@@ -706,11 +706,11 @@ interface Result {
         top: 0;
         z-index: 1;
         padding: 6px 8px;
-        background: #f8fafc;
-        border-bottom: 1px solid #e3e6ea;
+        background: #fcf8ee;
+        border-bottom: 1px solid #eadfc4;
         font-family: inherit;
         text-align: left;
-        color: #5b6470;
+        color: #6b5c44;
       }
       .diff td {
         padding: 1px 8px;
@@ -722,7 +722,7 @@ interface Result {
         word-break: break-all;
       }
       .diff td.left {
-        border-right: 1px solid #eef0f2;
+        border-right: 1px solid #f5ecd7;
       }
       .diff tr.changed td.left {
         background: #fff1f0;

@@ -164,14 +164,14 @@ interface Item {
       align-items: center;
       gap: 8px;
       padding: 6px;
-      background: #f4f6f8;
+      background: #faf4e6;
       border: 1px solid transparent;
       border-radius: 8px;
       cursor: grab;
     }
     .items li.drag-over {
-      border-color: #2563eb;
-      background: #f3f7ff;
+      border-color: #2c6e63;
+      background: #f0f6f0;
     }
     .items img {
       width: 44px;
@@ -192,7 +192,7 @@ interface Item {
       width: 28px;
       height: 28px;
       flex: none;
-      border: 1px solid #cfd5dc;
+      border: 1px solid #dccca6;
       border-radius: 6px;
       background: #fff;
       cursor: pointer;

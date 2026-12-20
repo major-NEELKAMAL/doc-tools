@@ -153,7 +153,7 @@ interface Source {
       width: 100%;
     }
     .note {
-      color: #6b7280;
+      color: #7a6a50;
       text-align: center;
     }
     .time {
@@ -168,7 +168,7 @@ interface Source {
       padding: 0;
       margin-bottom: 6px;
       font-size: 0.9rem;
-      color: #374151;
+      color: #4a3d2a;
     }
     .hms {
       display: flex;
@@ -187,14 +187,14 @@ interface Source {
       min-width: 0;
       box-sizing: border-box;
       padding: 9px 6px;
-      border: 1px solid #cfd5dc;
+      border: 1px solid #dccca6;
       border-radius: 8px;
       font: inherit;
       text-align: center;
     }
     .hms small,
     .hint-left {
-      color: #6b7280;
+      color: #7a6a50;
       font-size: 0.75rem;
     }
     .hms button {
@@ -209,7 +209,7 @@ interface Source {
       display: grid;
       gap: 6px;
       font-size: 0.85rem;
-      color: #4b5563;
+      color: #5c4d37;
     }
   `,
 })

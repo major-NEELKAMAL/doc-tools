@@ -42,7 +42,7 @@ type View = 'tree' | 'text';
     }
     .children {
       padding-left: 18px;
-      border-left: 1px dashed #d8dde3;
+      border-left: 1px dashed #e2d5b5;
       margin-left: 4px;
     }
     .leaf {
@@ -57,7 +57,7 @@ type View = 'tree' | 'text';
       text-decoration: underline;
     }
     .meta {
-      color: #6b7280;
+      color: #7a6a50;
     }
     .string {
       color: #067647;
@@ -69,7 +69,7 @@ type View = 'tree' | 'text';
       color: #b45309;
     }
     .null {
-      color: #6b7280;
+      color: #7a6a50;
       font-style: italic;
     }
   `,
@@ -194,9 +194,9 @@ export class JsonNodeComponent {
         max-height: 600px;
         overflow: auto;
         padding: 10px;
-        border: 1px solid #e3e6ea;
+        border: 1px solid #eadfc4;
         border-radius: 8px;
-        background: #fcfcfd;
+        background: #fefbf4;
       }
       pre.out {
         margin: 0;
@@ -209,7 +209,7 @@ export class JsonNodeComponent {
         overflow: auto;
         padding: 8px;
         border-radius: 8px;
-        background: #f1f5f9;
+        background: #f8f1df;
       }
       h3.grow {
         flex: 1;
