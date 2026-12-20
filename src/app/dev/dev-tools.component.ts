@@ -6,8 +6,9 @@ import { HashComponent } from './hash.component';
 import { JsonComponent } from './json.component';
 import { JwtComponent } from './jwt.component';
 import { KeysComponent } from './keys.component';
+import { SecretsComponent } from './secrets.component';
 
-type Section = 'cipher' | 'keys' | 'hash' | 'jwt' | 'json' | 'encode' | 'generate';
+type Section = 'cipher' | 'secrets' | 'keys' | 'hash' | 'jwt' | 'json' | 'encode' | 'generate';
 
 /**
  * Developer and security tools: encryption, keys, hashing, JWT, JSON,
@@ -17,7 +18,7 @@ type Section = 'cipher' | 'keys' | 'hash' | 'jwt' | 'json' | 'encode' | 'generat
 @Component({
   selector: 'app-dev-tools',
   standalone: true,
-  imports: [CipherComponent, EncodeComponent, GenerateComponent, HashComponent, JsonComponent, JwtComponent, KeysComponent],
+  imports: [CipherComponent, EncodeComponent, GenerateComponent, HashComponent, JsonComponent, JwtComponent, KeysComponent, SecretsComponent],
   template: `
     <!-- One dropdown picks the tool, on phones and computers alike. -->
     <div class="picker">
@@ -35,6 +36,7 @@ type Section = 'cipher' | 'keys' | 'hash' | 'jwt' | 'json' | 'encode' | 'generat
 
     <!-- Every section stays mounted, so switching keeps what was typed. -->
     <app-dev-cipher [hidden]="section() !== 'cipher'" />
+    <app-dev-secrets [hidden]="section() !== 'secrets'" />
     <app-dev-keys [hidden]="section() !== 'keys'" />
     <app-dev-hash [hidden]="section() !== 'hash'" />
     <app-dev-jwt [hidden]="section() !== 'jwt'" />
@@ -133,6 +135,11 @@ type Section = 'cipher' | 'keys' | 'hash' | 'jwt' | 'json' | 'encode' | 'generat
 export class DevToolsComponent {
   readonly sections: { id: Section; label: string; about: string }[] = [
     { id: 'cipher', label: '🔒 Encrypt / Decrypt', about: 'Encrypt and decrypt text with AES, DES, Triple DES or RSA.' },
+    {
+      id: 'secrets',
+      label: '🗝️ Encrypted file — decrypt & re-key',
+      about: 'Find the encrypted values in a config or source file, decrypt them, compare line by line, and encrypt them again with a new key.',
+    },
     { id: 'keys', label: '🔑 Keys', about: 'Generate secret keys and key pairs, derive a key from a password, and inspect PEM keys.' },
     { id: 'hash', label: '#️⃣ Hash', about: 'MD5, SHA and HMAC hashes of text or files, and bcrypt.' },
     { id: 'jwt', label: '🪙 JWT', about: 'Decode, verify and create JSON Web Tokens.' },

@@ -193,10 +193,21 @@ export async function decryptRaw(alg: CipherAlg, k: CipherKey, data: Uint8Array)
     }
   }
   const { cipher, cfg } = jsCipher(alg, k);
+  const padded = cfg.padding === CryptoJS.pad.Pkcs7;
+  const block = alg === 'des-cbc' || alg === '3des-cbc' ? 8 : 16;
+  if (padded && (!data.length || data.length % block)) {
+    throw new Error(`Decryption failed: the data is not a whole number of ${block}-byte blocks`);
+  }
+  // Remove the padding here, so a wrong key (bad padding) is reported instead of giving garbage.
+  if (padded) cfg.padding = CryptoJS.pad.NoPadding;
   const params = CryptoJS.lib.CipherParams.create({ ciphertext: toWords(data) });
   const out = fromWords(cipher.decrypt(params, toWords(k.key), cfg));
-  if (!out.length && data.length) throw new Error('Decryption failed: wrong key or IV');
-  return out;
+  if (!padded) return out;
+  const n = out[out.length - 1];
+  if (!n || n > block || out.length < n || out.subarray(out.length - n).some((b) => b !== n)) {
+    throw new Error('Decryption failed: wrong key or IV');
+  }
+  return out.subarray(0, out.length - n);
 }
 
 function checkKey(alg: CipherAlg, k: CipherKey): void {
