@@ -104,16 +104,24 @@ interface Item {
           </label>
         }
 
-        @if (mode() === 'pdf' || (mode() === 'combine' && output === 'pdf') || (merging() && hasImages())) {
+        @if (mode() === 'pdf' || (mode() === 'combine' && output === 'pdf') || merging()) {
           <div class="field">
-            <span>📄 {{ merging() ? 'Page size for images' : 'Page size' }}</span>
+            <span>📄 Page size</span>
             <div class="tabs">
               <button type="button" [class.active]="pageSize === 'fit'" (click)="pageSize = 'fit'; changed()">
-                🖼️ Fit to image
+                {{ merging() ? '↔️ Keep original' : '🖼️ Fit to image' }}
               </button>
-              <button type="button" [class.active]="pageSize === 'a4'" (click)="pageSize = 'a4'; changed()">📃 A4</button>
+              <button type="button" [class.active]="pageSize === 'a4'" (click)="pageSize = 'a4'; changed()">
+                📃 {{ merging() ? 'All same (A4)' : 'A4' }}
+              </button>
             </div>
           </div>
+          @if (merging() && pageSize === 'a4') {
+            <label class="check">
+              <input type="checkbox" [(ngModel)]="upright" (ngModelChange)="changed()" />
+              📏 Same width for wide (landscape) pages too
+            </label>
+          }
         }
 
         @if (hasImages()) {
@@ -253,6 +261,8 @@ export class ImageCombineComponent implements OnInit, OnDestroy {
   sameWidth = true;
   gap = 0;
   pageSize: PageSize = 'fit';
+  /** Merge PDF: wide pages also go on a portrait sheet. */
+  upright = true;
   whiten = false;
   whiteness = 50;
 
@@ -281,7 +291,7 @@ export class ImageCombineComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    // Next to ordinary PDF pages, a page the size of a photo would be huge.
+    // Files rarely share a page size, so start with uniform pages.
     if (this.merging()) this.pageSize = 'a4';
   }
 
@@ -404,7 +414,7 @@ export class ImageCombineComponent implements OnInit, OnDestroy {
       let blob: Blob;
       let name: string;
       if (this.mode() !== 'combine') {
-        blob = await mergeToPdf(files, this.pageSize, (f) => this.load(f));
+        blob = await mergeToPdf(files, this.pageSize, this.merging() && this.upright, (f) => this.load(f));
         name = base + (this.merging() ? '_merged' : files.length > 1 ? '_combined' : '') + '.pdf';
       } else {
         const canvases = [];

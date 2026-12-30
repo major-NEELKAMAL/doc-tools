@@ -166,7 +166,7 @@ export class LandingComponent {
       icon: '📑',
       title: 'Merge PDF',
       text: 'Join several PDFs into one, in the order you choose. Photos and scans can go in between as pages.',
-      points: ['Any number of PDFs, drag to reorder', 'Add JPG, PNG or WEBP images as pages', 'Pages keep their text and quality'],
+      points: ['Any number of PDFs, drag to reorder', 'Add JPG, PNG or WEBP images as pages', 'Make every page the same size, or keep the originals'],
       for: 'adding a signed page to a document, or sending many PDFs as one',
     },
     {

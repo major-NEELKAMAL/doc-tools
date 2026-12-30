@@ -8,6 +8,7 @@
 - **Images to PDF** — one PDF page per image, sized to the image or A4. Tinted or
   shadowed paper can be made white (`src/app/paper.ts`).
 - **Merge PDF** — join PDFs, and images as pages of their own, into one PDF.
+  Every page can be fitted to A4 so they are all the same size.
 - **Text compare** — paste or upload two texts and see the line diff, side by
   side or unified (ngx-diff).
 
