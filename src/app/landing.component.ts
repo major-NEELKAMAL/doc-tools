@@ -2,7 +2,7 @@ import { Component, output } from '@angular/core';
 import { isPlainClick, pageInfo } from './pages';
 
 /** The tools a landing card can open (same ids as AppComponent's Tool). */
-export type LandingTool = 'crop' | 'resize' | 'watermark' | 'convert' | 'dev' | 'combine' | 'pdf' | 'text' | 'video-crop' | 'video-merge';
+export type LandingTool = 'crop' | 'resize' | 'watermark' | 'convert' | 'dev' | 'combine' | 'pdf' | 'merge-pdf' | 'text' | 'video-crop' | 'video-merge';
 
 interface Card {
   tool: LandingTool;
@@ -158,8 +158,16 @@ export class LandingComponent {
       icon: '📄',
       title: 'Images to PDF',
       text: 'Turn photos and scans into a single PDF, one page per image, at image size or A4.',
-      points: ['One page per image, drag to reorder', 'Page size: fit to image or A4', 'JPG, PNG and WEBP images'],
+      points: ['One page per image, drag to reorder', 'Page size: fit to image or A4', 'Turn bluish or grey paper white'],
       for: 'submitting scanned documents as a single PDF',
+    },
+    {
+      tool: 'merge-pdf',
+      icon: '📑',
+      title: 'Merge PDF',
+      text: 'Join several PDFs into one, in the order you choose. Photos and scans can go in between as pages.',
+      points: ['Any number of PDFs, drag to reorder', 'Add JPG, PNG or WEBP images as pages', 'Pages keep their text and quality'],
+      for: 'adding a signed page to a document, or sending many PDFs as one',
     },
     {
       tool: 'text',

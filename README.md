@@ -5,7 +5,9 @@
   resized to a pixel size and/or squeezed under a file size (e.g. 20 KB, 100 KB).
 - **Combine images** — stack several images top to bottom (drag to reorder) into
   one image or a one-page PDF.
-- **Images to PDF** — one PDF page per image, sized to the image or A4.
+- **Images to PDF** — one PDF page per image, sized to the image or A4. Tinted or
+  shadowed paper can be made white (`src/app/paper.ts`).
+- **Merge PDF** — join PDFs, and images as pages of their own, into one PDF.
 - **Text compare** — paste or upload two texts and see the line diff, side by
   side or unified (ngx-diff).
 

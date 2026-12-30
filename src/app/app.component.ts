@@ -31,6 +31,7 @@ const FORWARD_TARGETS: { id: ImageTool | CombineMode; label: string; icon: strin
   { id: 'watermark', label: 'Watermark', icon: '💧' },
   { id: 'combine', label: 'Combine', icon: '🧩' },
   { id: 'pdf', label: 'Images to PDF', icon: '📄' },
+  { id: 'merge-pdf', label: 'Merge PDF', icon: '📑' },
 ];
 
 @Component({
@@ -46,7 +47,8 @@ export class AppComponent implements OnDestroy {
   private readonly titleService = inject(Title);
   private readonly document = inject(DOCUMENT);
   readonly cropper = viewChild(ImageCropperComponent);
-  readonly combiner = viewChild(ImageCombineComponent);
+  readonly combiner = viewChild<ImageCombineComponent>('combiner');
+  readonly merger = viewChild<ImageCombineComponent>('merger');
 
   // Watermark settings
   text = 'Add watermark';
@@ -173,8 +175,8 @@ export class AppComponent implements OnDestroy {
   canForward(target: ImageTool | CombineMode): boolean {
     const blob = this.outputBlob();
     if (!blob || this.busy()) return false;
-    // Only the watermark tool takes PDFs.
-    return target === 'watermark' || blob.type !== 'application/pdf';
+    // Only the watermark and merge tools take PDFs.
+    return target === 'watermark' || target === 'merge-pdf' || blob.type !== 'application/pdf';
   }
 
   /** Sends the current output on to another tool, which then works on it. */
@@ -184,8 +186,8 @@ export class AppComponent implements OnDestroy {
     if (!blob || !this.canForward(target)) return;
     const name = from === 'crop' ? this.edited()!.name : (from === 'resize' ? this.resized() : this.result())!.name;
     const file = blob instanceof File ? blob : new File([blob], name, { type: blob.type });
-    if (target === 'combine' || target === 'pdf') {
-      this.combiner()?.add([file]);
+    if (target === 'combine' || target === 'pdf' || target === 'merge-pdf') {
+      (target === 'merge-pdf' ? this.merger() : this.combiner())?.add([file]);
       this.navigate(target);
     } else if (from === 'crop') {
       // Crop/rotate already edits the shared image — just switch (keeps "undo all").

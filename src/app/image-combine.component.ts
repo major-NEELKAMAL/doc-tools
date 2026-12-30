@@ -1,15 +1,19 @@
-import { Component, OnDestroy, effect, inject, input, output, signal, untracked } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
-import { PageSize, canvasesToPdf, stackImages } from './combine';
+import { MergeError, PageSize, canvasesToPdf, mergeToPdf, stackImages } from './combine';
 import { storeCopies } from './doc-upload';
-import { baseName, canvasToBlob, loadCanvas } from './image-edit';
+import { baseName, canvasToBlob, isPdf, loadCanvas } from './image-edit';
+import { whitenPaper } from './paper';
 import { Preview, replacePreview } from './preview';
 
 const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp'];
 
-/** 'combine' stacks the images top to bottom; 'pdf' makes one PDF page per image. */
-export type CombineMode = 'combine' | 'pdf';
+/**
+ * 'combine' stacks the images top to bottom; 'pdf' makes one PDF page per
+ * image; 'merge-pdf' joins PDFs, and images as pages of their own, into one PDF.
+ */
+export type CombineMode = 'combine' | 'pdf' | 'merge-pdf';
 
 /** A result sent on to one of the single-image tools. */
 export interface SendTo {
@@ -21,11 +25,12 @@ interface Item {
   id: number;
   file: File;
   url: string;
+  pdf: boolean;
 }
 
 /**
- * Several images in a user-chosen order, turned into one tall image, a
- * one-page PDF of that image, or a PDF with a page per image.
+ * Several files in a user-chosen order, turned into one tall image, a one-page
+ * PDF of that image, a PDF with a page per image, or PDFs merged into one.
  */
 @Component({
   selector: 'app-image-combine',
@@ -41,20 +46,20 @@ interface Item {
         (dragleave)="dragging.set(false)"
         (drop)="onDrop($event)"
       >
-        <input type="file" accept="image/jpeg,image/png,image/webp" multiple (change)="onFileInput($event)" hidden />
+        <input type="file" [accept]="accept()" multiple (change)="onFileInput($event)" hidden />
         @if (items().length) {
-          <strong>➕ Add more images</strong>
+          <strong>➕ Add more {{ merging() ? 'files' : 'images' }}</strong>
         } @else {
-          <span class="drop-icon" aria-hidden="true">🖼️</span>
-          <strong>Click to choose images</strong>
+          <span class="drop-icon" aria-hidden="true">{{ merging() ? '📑' : '🖼️' }}</span>
+          <strong>Click to choose {{ merging() ? 'PDFs' : 'images' }}</strong>
           <span>or drag &amp; drop them here</span>
-          <small>JPG, PNG or WEBP — pick as many as you need</small>
+          <small>{{ merging() ? 'PDF, JPG, PNG or WEBP' : 'JPG, PNG or WEBP' }} — pick as many as you need</small>
         }
       </label>
 
       @if (items().length) {
         <p class="step">
-          ↕️ {{ mode() === 'combine' ? 'Top to bottom' : 'Page order' }} — drag to reorder or use the arrows.
+          ↕️ {{ mode() === 'combine' ? 'Top to bottom' : merging() ? 'File order' : 'Page order' }} — drag to reorder or use the arrows.
         </p>
         <ol class="items">
           @for (item of items(); track item.id; let i = $index, first = $first, last = $last) {
@@ -67,7 +72,11 @@ interface Item {
               (drop)="onItemDrop($event, i)"
               (dragend)="dragFrom = null; dragOver.set(null)"
             >
-              <img [src]="item.url" alt="" />
+              @if (item.pdf) {
+                <span class="pdf-icon" aria-hidden="true">📄</span>
+              } @else {
+                <img [src]="item.url" alt="" />
+              }
               <span class="name" [title]="item.file.name">{{ i + 1 }}. {{ item.file.name }}</span>
               <button type="button" class="icon" title="Move up" [disabled]="first" (click)="move(i, -1)">↑</button>
               <button type="button" class="icon" title="Move down" [disabled]="last" (click)="move(i, 1)">↓</button>
@@ -95,9 +104,9 @@ interface Item {
           </label>
         }
 
-        @if (mode() === 'pdf' || output === 'pdf') {
+        @if (mode() === 'pdf' || (mode() === 'combine' && output === 'pdf') || (merging() && hasImages())) {
           <div class="field">
-            <span>📄 Page size</span>
+            <span>📄 {{ merging() ? 'Page size for images' : 'Page size' }}</span>
             <div class="tabs">
               <button type="button" [class.active]="pageSize === 'fit'" (click)="pageSize = 'fit'; changed()">
                 🖼️ Fit to image
@@ -105,6 +114,23 @@ interface Item {
               <button type="button" [class.active]="pageSize === 'a4'" (click)="pageSize = 'a4'; changed()">📃 A4</button>
             </div>
           </div>
+        }
+
+        @if (hasImages()) {
+          <label class="check">
+            <input type="checkbox" [(ngModel)]="whiten" (ngModelChange)="changed()" />
+            📃 Make the paper background white
+          </label>
+          @if (whiten) {
+            <label class="field">
+              <span>⚪ Whiteness <em>{{ whiteness }}%</em></span>
+              <input type="range" min="0" max="100" step="5" [(ngModel)]="whiteness" (ngModelChange)="changed()" />
+            </label>
+            <p class="step">
+              For photos of paper that look blue, yellow or grey. Lower it if a faint signature or stamp fades.
+              {{ merging() ? 'Changes the images only, not the pages of your PDFs.' : '' }}
+            </p>
+          }
         }
       }
 
@@ -180,6 +206,12 @@ interface Item {
       border-radius: 4px;
       flex: none;
     }
+    .items .pdf-icon {
+      width: 44px;
+      flex: none;
+      font-size: 1.6rem;
+      text-align: center;
+    }
     .items .name {
       flex: 1;
       min-width: 0;
@@ -209,7 +241,7 @@ interface Item {
     }
   `,
 })
-export class ImageCombineComponent implements OnDestroy {
+export class ImageCombineComponent implements OnInit, OnDestroy {
   private readonly sanitizer = inject(DomSanitizer);
 
   readonly mode = input.required<CombineMode>();
@@ -221,9 +253,14 @@ export class ImageCombineComponent implements OnDestroy {
   sameWidth = true;
   gap = 0;
   pageSize: PageSize = 'fit';
+  whiten = false;
+  whiteness = 50;
 
   // State
   readonly items = signal<Item[]>([]);
+  readonly merging = computed(() => this.mode() === 'merge-pdf');
+  readonly hasImages = computed(() => this.items().some((it) => !it.pdf));
+  readonly accept = computed(() => ACCEPTED.join(',') + (this.merging() ? ',application/pdf,.pdf' : ''));
   readonly busy = signal(false);
   readonly error = signal('');
   readonly dragging = signal(false);
@@ -241,6 +278,11 @@ export class ImageCombineComponent implements OnDestroy {
       this.mode();
       untracked(() => this.changed());
     });
+  }
+
+  ngOnInit(): void {
+    // Next to ordinary PDF pages, a page the size of a photo would be huge.
+    if (this.merging()) this.pageSize = 'a4';
   }
 
   onFileInput(event: Event): void {
@@ -300,7 +342,7 @@ export class ImageCombineComponent implements OnDestroy {
     if (r) this.send.emit({ tool, file: new File([r.blob], r.name, { type: r.blob.type }) });
   }
 
-  /** Adds images sent over from another tool. */
+  /** Adds files sent over from another tool. */
   add(files: File[]): void {
     this.addFiles(files);
   }
@@ -322,12 +364,13 @@ export class ImageCombineComponent implements OnDestroy {
   private addFiles(list: FileList | File[] | null | undefined): void {
     const files = Array.from(list ?? []);
     if (!files.length) return;
-    const images = files.filter((f) => ACCEPTED.includes(f.type));
-    this.error.set(images.length < files.length ? 'Only JPG, PNG and WEBP images can be added — the rest were skipped.' : '');
-    if (!images.length) return;
+    const usable = files.filter((f) => ACCEPTED.includes(f.type) || (this.merging() && isPdf(f)));
+    const kinds = this.merging() ? 'PDFs and JPG, PNG or WEBP images' : 'JPG, PNG and WEBP images';
+    this.error.set(usable.length < files.length ? `Only ${kinds} can be added — the rest were skipped.` : '');
+    if (!usable.length) return;
     this.items.update((items) => [
       ...items,
-      ...images.map((file) => ({ id: this.nextId++, file, url: URL.createObjectURL(file) })),
+      ...usable.map((file) => ({ id: this.nextId++, file, url: URL.createObjectURL(file), pdf: isPdf(file) })),
     ]);
     this.changed();
   }
@@ -339,6 +382,13 @@ export class ImageCombineComponent implements OnDestroy {
       return next;
     });
     this.changed();
+  }
+
+  /** Reads an image, with its paper made white if that is switched on. */
+  private async load(file: File): Promise<HTMLCanvasElement> {
+    const canvas = await loadCanvas(file);
+    if (this.whiten) whitenPaper(canvas, this.whiteness);
+    return canvas;
   }
 
   private async render(): Promise<void> {
@@ -353,13 +403,13 @@ export class ImageCombineComponent implements OnDestroy {
     try {
       let blob: Blob;
       let name: string;
-      if (this.mode() === 'pdf') {
-        const canvases = [];
-        for (const f of files) canvases.push(await loadCanvas(f));
-        blob = await canvasesToPdf(canvases, this.pageSize);
-        name = base + (files.length > 1 ? '_combined' : '') + '.pdf';
+      if (this.mode() !== 'combine') {
+        blob = await mergeToPdf(files, this.pageSize, (f) => this.load(f));
+        name = base + (this.merging() ? '_merged' : files.length > 1 ? '_combined' : '') + '.pdf';
       } else {
-        const canvas = await stackImages(files, { sameWidth: this.sameWidth, gap: this.gap });
+        const canvases = [];
+        for (const f of files) canvases.push(await this.load(f));
+        const canvas = stackImages(canvases, { sameWidth: this.sameWidth, gap: this.gap });
         if (this.output === 'pdf') {
           blob = await canvasesToPdf([canvas], this.pageSize);
           name = base + '_combined.pdf';
@@ -376,7 +426,13 @@ export class ImageCombineComponent implements OnDestroy {
       if (run !== this.run) return;
       console.error(e);
       replacePreview(this.sanitizer, this.result, null, '');
-      this.error.set('Could not read one of the images. Try removing it, or save it again as JPG / PNG.');
+      this.error.set(
+        !(e instanceof MergeError)
+          ? 'Could not read one of the images. Try removing it, or save it again as JPG / PNG.'
+          : e.encrypted
+            ? `"${e.file.name}" is password-protected. Remove its password first, or remove it from the list.`
+            : `Could not read "${e.file.name}". Remove it from the list, or save it again and retry.`,
+      );
     } finally {
       if (run === this.run) this.busy.set(false);
     }

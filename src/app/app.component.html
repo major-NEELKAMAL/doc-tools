@@ -33,7 +33,10 @@
   <app-image-convert />
 </main>
 <main [hidden]="tool() !== 'combine' && tool() !== 'pdf'">
-  <app-image-combine [mode]="combineMode()" (send)="openFromCombine($event)" />
+  <app-image-combine #combiner [mode]="combineMode()" (send)="openFromCombine($event)" />
+</main>
+<main [hidden]="tool() !== 'merge-pdf'">
+  <app-image-combine #merger mode="merge-pdf" (send)="openFromCombine($event)" />
 </main>
 <main [hidden]="tool() !== 'video-crop'">
   <app-video-trim (cropped)="croppedVideo.set($event)" (merge)="navigate('video-merge')" />

@@ -7,6 +7,7 @@ export type PageId =
   | 'convert'
   | 'combine'
   | 'pdf'
+  | 'merge-pdf'
   | 'text'
   | 'dev'
   | 'video-crop'
@@ -64,6 +65,7 @@ export const PAGES: PageInfo[] = [
   },
   { id: 'combine', path: '/combine-images', icon: '🧩', tab: 'Combine images', heading: 'Combine images', title: `Combine Images into One — Free | ${SITE}` },
   { id: 'pdf', path: '/images-to-pdf', icon: '📄', tab: 'Images to PDF', heading: 'Images to PDF', title: `Images to PDF (JPG / PNG to PDF) — Free | ${SITE}` },
+  { id: 'merge-pdf', path: '/merge-pdf', icon: '📑', tab: 'Merge PDF', heading: 'Merge PDFs into one', title: `Merge PDF — Join PDFs and Images into One PDF, Free | ${SITE}` },
   { id: 'text', path: '/text-compare', icon: '🔍', tab: 'Text compare', heading: 'Compare two texts', title: `Text Compare — Find the Difference Between Two Texts | ${SITE}` },
   {
     id: 'dev',
